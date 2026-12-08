@@ -1,0 +1,1589 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>東京 6 天 5 夜旅遊行程地圖｜2026/12/10–12/15</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    .paper-texture {
+      background-color: #fbf6ec;
+      background-image:
+        radial-gradient(rgba(180, 145, 95, 0.08) 1px, transparent 0),
+        radial-gradient(rgba(180, 145, 95, 0.05) 1px, transparent 0);
+      background-size: 24px 24px;
+      background-position: 0 0, 12px 12px;
+    }
+    .route-dash {
+      stroke-dasharray: 7 5;
+      animation: dashFlow 24s linear infinite;
+    }
+    @keyframes dashFlow {
+      to { stroke-dashoffset: -240; }
+    }
+    .stop-card {
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .stop-card.active {
+      border-color: #c84b31;
+      box-shadow: 0 6px 18px rgba(200, 75, 49, 0.18);
+      transform: translateY(-1px);
+    }
+    @media print {
+      .no-print { display: none !important; }
+      .day-panel { display: block !important; page-break-after: always; margin-bottom: 24px; }
+    }
+  </style>
+</head>
+<body class="bg-[var(--background,#f8f5ef)] text-[var(--foreground,#3b2f24)] antialiased m-0 p-3 sm:p-6">
+  <div class="max-w-[430px] mx-auto space-y-3">
+    <!-- Sticky Mobile Day Switcher -->
+    <div class="no-print sticky top-2 z-20 bg-[var(--background,#f8f5ef)]/95 backdrop-blur-sm py-1.5 space-y-2">
+      <div class="flex items-center gap-1.5 overflow-x-auto pb-1">
+        <button type="button" data-day="1" class="day-tab shrink-0 px-3 py-1.5 rounded-xl border text-xs font-bold cursor-pointer transition bg-[#c84b31] text-white border-[#c84b31] shadow-sm"><div>D1</div><div class="text-[11px] font-normal opacity-90">12/10(四)</div></button><button type="button" data-day="2" class="day-tab shrink-0 px-3 py-1.5 rounded-xl border text-xs font-bold cursor-pointer transition bg-[var(--card,#fffaf0)] text-[var(--foreground,#3b2f24)] border-[var(--border,#dfd0b4)] hover:opacity-80"><div>D2</div><div class="text-[11px] font-normal opacity-90">12/11(五)</div></button><button type="button" data-day="3" class="day-tab shrink-0 px-3 py-1.5 rounded-xl border text-xs font-bold cursor-pointer transition bg-[var(--card,#fffaf0)] text-[var(--foreground,#3b2f24)] border-[var(--border,#dfd0b4)] hover:opacity-80"><div>D3</div><div class="text-[11px] font-normal opacity-90">12/12(六)</div></button><button type="button" data-day="4" class="day-tab shrink-0 px-3 py-1.5 rounded-xl border text-xs font-bold cursor-pointer transition bg-[var(--card,#fffaf0)] text-[var(--foreground,#3b2f24)] border-[var(--border,#dfd0b4)] hover:opacity-80"><div>D4</div><div class="text-[11px] font-normal opacity-90">12/13(日)</div></button><button type="button" data-day="5" class="day-tab shrink-0 px-3 py-1.5 rounded-xl border text-xs font-bold cursor-pointer transition bg-[var(--card,#fffaf0)] text-[var(--foreground,#3b2f24)] border-[var(--border,#dfd0b4)] hover:opacity-80"><div>D5</div><div class="text-[11px] font-normal opacity-90">12/14(一)</div></button><button type="button" data-day="6" class="day-tab shrink-0 px-3 py-1.5 rounded-xl border text-xs font-bold cursor-pointer transition bg-[var(--card,#fffaf0)] text-[var(--foreground,#3b2f24)] border-[var(--border,#dfd0b4)] hover:opacity-80"><div>D6</div><div class="text-[11px] font-normal opacity-90">12/15(二)</div></button>
+      </div>
+      <div class="flex items-center justify-between text-xs text-[var(--muted-foreground,#6d5943)] px-1">
+        <span>📱 點擊地圖圖釘或卡片可高亮路線</span>
+        <div class="flex items-center gap-1.5">
+          <button id="resetBtn" type="button" class="px-2.5 py-1 rounded-full border border-[var(--border,#dfd0b4)] bg-[var(--card,#fffaf0)] text-[var(--foreground,#3b2f24)] hover:opacity-80 cursor-pointer">
+            重設路線
+          </button>
+          <button id="printBtn" type="button" class="px-2.5 py-1 rounded-full border border-[var(--border,#dfd0b4)] bg-[var(--card,#fffaf0)] text-[var(--foreground,#3b2f24)] hover:opacity-80 cursor-pointer">
+            匯出 PDF
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Day Panels -->
+    <section id="day-panel-1" class="day-panel"><div class="paper-texture rounded-3xl border-2 border-[#e2d3b8] shadow-xl overflow-hidden text-[#3b2f24]">
+      <!-- Header Banner -->
+      <div class="bg-gradient-to-r from-[#b83b2b] via-[#c84b31] to-[#d96b43] text-[#fffaf0] px-5 py-4 relative overflow-hidden">
+        <div class="absolute -right-4 -top-4 w-24 h-24 rounded-full bg-white/10"></div>
+        <div class="absolute right-8 bottom-1 text-2xl opacity-80">🎄</div>
+        <div class="flex items-center gap-2 text-xs font-medium tracking-wider opacity-90">
+          <span class="bg-[#fffaf0]/20 px-2 py-0.5 rounded-full">DAY 1</span>
+          <span>2026 / 12 / 10（四）</span>
+        </div>
+        <h1 class="text-lg font-bold mt-1 leading-snug tracking-wide">
+          東京冬季啟程：成田 → 上野 → 新宿
+        </h1>
+        <p class="text-xs text-[#ffeedd] mt-0.5">
+          放行李・買冬衣・仙台厚切牛舌・上野聖誕市集
+        </p>
+      </div>
+
+      <!-- Illustrated Tokyo + Chiba Map (Accurate Geography: West=Shinjuku, Center-East=Ueno, Far East=Narita) -->
+      <div class="relative px-3 pt-3 pb-2">
+        <div class="rounded-2xl border border-[#dfd0b4] bg-[#f4ebd9] overflow-hidden shadow-inner">
+          <svg id="d1-tokyoMap" viewBox="0 0 400 350" class="w-full h-auto block select-none" role="img" aria-label="東京都心 Day 1 詳細行程插畫地圖">
+            <defs>
+              <linearGradient id="d1-bayGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#c4e1ed" />
+                <stop offset="100%" stop-color="#add2e3" />
+              </linearGradient>
+              <filter id="d1-softShadow" x="-10%" y="-10%" width="120%" height="120%">
+                <feDropShadow dx="0" dy="1.5" stdDeviation="1.5" flood-color="#5c4730" flood-opacity="0.18" />
+              </filter>
+              <marker id="d1-arrowRed" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#c84b31" />
+              </marker>
+              <marker id="d1-arrowTeal" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#2d7a78" />
+              </marker>
+              <marker id="d1-arrowGold" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#b87a14" />
+              </marker>
+            </defs>
+
+            <!-- Base Map Land -->
+            <rect width="400" height="350" fill="#efe4ce" />
+
+            <!-- Subtle Urban Street Grid -->
+            <g stroke="#e3d5ba" stroke-width="0.8" opacity="0.7">
+              <line x1="0" y1="70" x2="400" y2="70" />
+              <line x1="0" y1="140" x2="400" y2="140" />
+              <line x1="0" y1="210" x2="400" y2="210" />
+              <line x1="0" y1="280" x2="400" y2="280" />
+              <line x1="80" y1="0" x2="80" y2="350" />
+              <line x1="160" y1="0" x2="160" y2="350" />
+              <line x1="240" y1="0" x2="240" y2="350" />
+              <line x1="320" y1="0" x2="320" y2="350" />
+            </g>
+
+            <!-- Tokyo Bay (bottom right) -->
+            <path d="M 190 350 C 215 312, 248 292, 295 288 C 340 285, 372 296, 400 315 L 400 350 Z" fill="url(#d1-bayGrad)" stroke="#9fc4d6" stroke-width="1.5" />
+            <text x="312" y="328" text-anchor="middle" font-size="12" fill="#4f7c91" font-weight="600">東京灣</text>
+
+            <!-- Rivers: Sumida River & Kanda River -->
+            <path d="M 332 0 C 325 65, 315 118, 305 170 C 296 218, 286 258, 272 296" fill="none" stroke="#b5d8e8" stroke-width="9" stroke-linecap="round" />
+            <text x="322" y="218" text-anchor="middle" font-size="12" fill="#518299" transform="rotate(-76 322 218)">隅田川</text>
+            <!-- Kanda River (flowing east from Shinjuku/Takadanobaba toward Sumida) -->
+            <path d="M 65 95 C 125 112, 185 128, 238 142 C 265 148, 288 152, 307 156" fill="none" stroke="#c3e0ed" stroke-width="4" stroke-linecap="round" />
+
+            <!-- Green Parks & Imperial Palace -->
+            <!-- Imperial Palace (皇居) -->
+            <path d="M 185 175 C 198 162, 224 162, 234 176 C 242 190, 234 212, 214 215 C 192 218, 178 195, 185 175 Z" fill="#c7deb0" stroke="#8fb3d4" stroke-width="3" />
+            <text x="209" y="194" text-anchor="middle" font-size="12" fill="#4d6b38" font-weight="700">皇居</text>
+
+            <!-- Ueno Park & Shinobazu Pond -->
+            <ellipse cx="268" cy="96" rx="26" ry="18" fill="#c3dca8" stroke="#96b877" stroke-width="1.2" />
+            <ellipse cx="258" cy="102" rx="10" ry="6" fill="#9fcde0" />
+            <text x="258" y="122" text-anchor="middle" font-size="12" fill="#507340">不忍池</text>
+
+            <!-- Shinjuku Gyoen & Meiji Jingu -->
+            <ellipse cx="98" cy="196" rx="18" ry="12" fill="#cfe2b9" stroke="#a6c48a" stroke-width="1" />
+            <text x="98" y="217" text-anchor="middle" font-size="12" fill="#5a7545">新宿御苑</text>
+            <ellipse cx="56" cy="238" rx="16" ry="14" fill="#cfe2b9" stroke="#a6c48a" stroke-width="1" />
+            <text x="56" y="261" text-anchor="middle" font-size="12" fill="#5a7545">明治神宮</text>
+
+            <!-- Hibiya / Shiba Park -->
+            <ellipse cx="195" cy="268" rx="13" ry="9" fill="#cfe2b9" />
+
+            <!-- Rail Network (Subtle Background Lines) -->
+            <!-- JR Yamanote Line Loop -->
+            <path d="M 68 175 C 62 115, 112 52, 185 50 C 248 48, 282 78, 278 135 C 274 195, 255 248, 205 278 C 145 305, 82 275, 70 225 Z" fill="none" stroke="#7da35d" stroke-width="2.5" stroke-dasharray="5 3" opacity="0.75" />
+            <text x="155" y="42" text-anchor="middle" font-size="12" fill="#5c7d41" font-weight="600">JR 山手線環狀</text>
+
+            <!-- JR Chuo Line (Shinjuku -> Ochanomizu -> Tokyo) -->
+            <path d="M 20 175 L 70 175 Q 165 162, 252 184" fill="none" stroke="#e07a38" stroke-width="2" opacity="0.65" />
+
+            <!-- Reference Tokyo Landmarks (Small Context Labels) -->
+            <g fill="#73604c" font-size="12">
+              <circle cx="152" cy="54" r="3" fill="#8c7862" />
+              <text x="152" y="69" text-anchor="middle">池袋</text>
+
+              <circle cx="268" cy="148" r="3" fill="#8c7862" />
+              <text x="292" y="152" text-anchor="start">秋葉原</text>
+
+              <circle cx="252" cy="186" r="3.5" fill="#8c7862" />
+              <text x="268" y="191" text-anchor="start" font-weight="600">東京站</text>
+
+              <circle cx="250" cy="218" r="3" fill="#8c7862" />
+              <text x="264" y="222" text-anchor="start">銀座</text>
+
+              <circle cx="318" cy="74" r="3" fill="#8c7862" />
+              <text x="318" y="65" text-anchor="middle">淺草</text>
+
+              <text x="364" y="128" text-anchor="middle">晴空塔🗼</text>
+
+              <circle cx="196" cy="272" r="3" fill="#8c7862" />
+              <text x="196" y="290" text-anchor="middle">東京鐵塔</text>
+
+              <circle cx="72" cy="264" r="3" fill="#8c7862" />
+              <text x="72" y="282" text-anchor="middle">澀谷</text>
+            </g>
+
+            <!-- Non-equidistant Narita Airport Inset Box (Top Right) -->
+            <g class="map-pin cursor-pointer" data-step="1" transform="translate(292, 12)">
+              <rect x="0" y="0" width="98" height="44" rx="10" fill="#fffaf0" stroke="#c84b31" stroke-width="1.8" filter="url(#d1-softShadow)" />
+              <text x="49" y="17" text-anchor="middle" font-size="12" font-weight="700" fill="#b83b2b">① 成田機場 ✈️</text>
+              <text x="49" y="34" text-anchor="middle" font-size="12" fill="#6d5943">往東約 60km</text>
+            </g>
+
+            <!-- Route 1: Narita Inset -> Ueno (Skyliner ~45m) -->
+            <path id="d1-path-1" d="M 326 56 Q 308 78, 282 90" fill="none" stroke="#c84b31" stroke-width="3" class="route-dash" marker-end="url(#d1-arrowRed)" />
+            <g id="d1-badge-1" transform="translate(338, 86)" filter="url(#d1-softShadow)">
+              <rect x="-48" y="-12" width="96" height="22" rx="11" fill="#fffaf0" stroke="#c84b31" stroke-width="1.2" />
+              <text x="0" y="4" text-anchor="middle" font-size="12" font-weight="700" fill="#b83b2b">Skyliner 45分</text>
+            </g>
+
+            <!-- Route 2: Ueno -> Shinjuku (Toei Oedo Line ~20m) -->
+            <path id="d1-path-2" d="M 252 96 Q 175 88, 86 158" fill="none" stroke="#2d7a78" stroke-width="3.2" class="route-dash" marker-end="url(#d1-arrowTeal)" />
+            <g id="d1-badge-2" transform="translate(166, 98)" filter="url(#d1-softShadow)">
+              <rect x="-46" y="-12" width="92" height="22" rx="11" fill="#fffaf0" stroke="#2d7a78" stroke-width="1.2" />
+              <text x="0" y="4" text-anchor="middle" font-size="12" font-weight="700" fill="#23615f">大江戶線 20分</text>
+            </g>
+
+            <!-- Route 3: Shinjuku -> Ueno Return (~25m) -->
+            <path id="d1-path-3" d="M 90 174 Q 176 160, 256 108" fill="none" stroke="#b87a14" stroke-width="3" class="route-dash" marker-end="url(#d1-arrowGold)" />
+            <g id="d1-badge-3" transform="translate(174, 152)" filter="url(#d1-softShadow)">
+              <rect x="-46" y="-12" width="92" height="22" rx="11" fill="#fffaf0" stroke="#b87a14" stroke-width="1.2" />
+              <text x="0" y="4" text-anchor="middle" font-size="12" font-weight="700" fill="#9a640a">返回上野 25分</text>
+            </g>
+
+            <!-- Main Map Pins -->
+            <!-- Pin 2 & 5: Ueno (Hotel & Ueno Park Christmas Market) -->
+            <g class="map-pin cursor-pointer" data-step="2" transform="translate(268, 96)">
+              <circle cx="0" cy="0" r="16" fill="#2d7a78" stroke="#fffaf0" stroke-width="2.5" filter="url(#d1-softShadow)" />
+              <text x="0" y="4" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">2・5</text>
+              <text x="-8" y="-21" text-anchor="middle" font-size="12" font-weight="700" fill="#23615f">上野・恩賜公園 🎄</text>
+            </g>
+
+            <!-- Pin 3 & 4: Shinjuku (UNIQLO & Gyutan Ara) -->
+            <g class="map-pin cursor-pointer" data-step="3" transform="translate(74, 168)">
+              <circle cx="0" cy="0" r="16" fill="#d97706" stroke="#fffaf0" stroke-width="2.5" filter="url(#d1-softShadow)" />
+              <text x="0" y="4" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">3・4</text>
+              <text x="0" y="-21" text-anchor="middle" font-size="12" font-weight="700" fill="#9a5005">新宿西口 🛍️🥩</text>
+            </g>
+
+            <!-- Compass & Map Note -->
+            <g transform="translate(26, 26)">
+              <circle cx="0" cy="0" r="14" fill="#fffaf0" fill-opacity="0.9" stroke="#cbb896" />
+              <text x="0" y="-2" text-anchor="middle" font-size="12" font-weight="700" fill="#b83b2b">N</text>
+              <text x="0" y="10" text-anchor="middle" font-size="12" fill="#7a6650">↑</text>
+            </g>
+            <g transform="translate(14, 320)">
+              <rect x="0" y="-14" width="166" height="24" rx="8" fill="#fffaf0" fill-opacity="0.92" stroke="#dfd0b4" />
+              <text x="10" y="2" font-size="12" fill="#5c4730">東京都心詳細圖（機場為示意）</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Itinerary Timeline Cards -->
+      <div class="px-3.5 pb-4 space-y-2.5">
+        <!-- Step 1 -->
+        <div class="stop-card rounded-2xl bg-[#fffdf8] border border-[#e5d8c1] p-3 cursor-pointer" data-step="1">
+          <div class="flex items-start gap-2.5">
+            <span class="shrink-0 w-6 h-6 rounded-full bg-[#c84b31] text-white text-xs font-bold flex items-center justify-center mt-0.5">1</span>
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center justify-between gap-1">
+                <h2 class="text-sm font-bold text-[#3b2f24]">成田國際機場 → 京成上野站</h2>
+                <span class="text-xs font-semibold text-[#b83b2b] bg-[#fdece8] px-2 py-0.5 rounded-full">13:00 - 13:50</span>
+              </div>
+              <p class="text-xs text-[#6d5943] mt-1">
+                🚆 <span class="font-semibold">交通：</span>京成電鐵 Skyliner 直達（約 41–45 分鐘｜往西約 60 km）
+              </p>
+              <p class="text-xs text-[#7d6852] mt-0.5">
+                📝 備妥來回車票與 Visit Japan Web；若距發車前 15 分鐘內需至櫃台換票。
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="stop-card rounded-2xl bg-[#fffdf8] border border-[#e5d8c1] p-3 cursor-pointer" data-step="2">
+          <div class="flex items-start gap-2.5">
+            <span class="shrink-0 w-6 h-6 rounded-full bg-[#2d7a78] text-white text-xs font-bold flex items-center justify-center mt-0.5">2</span>
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center justify-between gap-1">
+                <h2 class="text-sm font-bold text-[#3b2f24]">上野飯店 Check-in／放行李</h2>
+                <span class="text-xs font-semibold text-[#23615f] bg-[#e6f4f3] px-2 py-0.5 rounded-full">13:50 - 14:25</span>
+              </div>
+              <p class="text-xs text-[#6d5943] mt-1">
+                🚶 <span class="font-semibold">交通：</span>京成上野站步行約 5 分鐘（約 400 m）
+              </p>
+              <p class="text-xs text-[#7d6852] mt-0.5">
+                🏨 先寄放或進房放下大行李與厚重物品，輕裝前往新宿（15:00 後可入住）。
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="stop-card rounded-2xl bg-[#fffdf8] border border-[#e5d8c1] p-3 cursor-pointer" data-step="3">
+          <div class="flex items-start gap-2.5">
+            <span class="shrink-0 w-6 h-6 rounded-full bg-[#d97706] text-white text-xs font-bold flex items-center justify-center mt-0.5">3</span>
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center justify-between gap-1">
+                <h2 class="text-sm font-bold text-[#3b2f24]">新宿逛街：UNIQLO 本店／西口店</h2>
+                <span class="text-xs font-semibold text-[#9a5005] bg-[#fef3e2] px-2 py-0.5 rounded-full">15:00 - 16:30</span>
+              </div>
+              <p class="text-xs text-[#6d5943] mt-1">
+                🚇 <span class="font-semibold">前往交通：</span>14:25–15:00 都營大江戶線（上野御徒町→新宿西口，約 20 分鐘；或 JR 山手線約 25 分鐘）
+              </p>
+              <p class="text-xs text-[#7d6852] mt-0.5">
+                🛍️ 新宿本店貨色最齊且有限定款；西口店離牛舌店僅步行 3 分鐘，可彈性對調順序。
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="stop-card rounded-2xl bg-[#fffdf8] border border-[#e5d8c1] p-3 cursor-pointer" data-step="4">
+          <div class="flex items-start gap-2.5">
+            <span class="shrink-0 w-6 h-6 rounded-full bg-[#d97706] text-white text-xs font-bold flex items-center justify-center mt-0.5">4</span>
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center justify-between gap-1">
+                <h2 class="text-sm font-bold text-[#3b2f24]">晚餐：牛たん荒 新宿西口店</h2>
+                <span class="text-xs font-semibold text-[#9a5005] bg-[#fef3e2] px-2 py-0.5 rounded-full">16:30 - 18:00</span>
+              </div>
+              <p class="text-xs text-[#6d5943] mt-1">
+                🚶 <span class="font-semibold">交通：</span>從 UNIQLO 本店步行約 11 分鐘（西口店步行 3 分鐘）
+              </p>
+              <p class="text-xs text-[#7d6852] mt-0.5">
+                🥩 必點仙台厚切炭烤牛舌！17:00 晚餐開門（14:00–17:00 午休），建議第一批入場或預約 18:15。
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 5 -->
+        <div class="stop-card rounded-2xl bg-[#fffdf8] border border-[#e5d8c1] p-3 cursor-pointer" data-step="5">
+          <div class="flex items-start gap-2.5">
+            <span class="shrink-0 w-6 h-6 rounded-full bg-[#2d7a78] text-white text-xs font-bold flex items-center justify-center mt-0.5">5</span>
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center justify-between gap-1">
+                <h2 class="text-sm font-bold text-[#3b2f24]">上野恩賜公園 聖誕市集</h2>
+                <span class="text-xs font-semibold text-[#23615f] bg-[#e6f4f3] px-2 py-0.5 rounded-full">19:30 - 22:00</span>
+              </div>
+              <p class="text-xs text-[#6d5943] mt-1">
+                🚇 <span class="font-semibold">返回交通：</span>19:00–19:30 都營大江戶線或 JR 山手線回上野（約 20–25 分鐘）
+              </p>
+              <p class="text-xs text-[#7d6852] mt-0.5">
+                🎄 先逛不忍池區（至 22:00，L.O. 21:30），再逛袴腰廣場（至 23:00，L.O. 22:30），喝杯熱紅酒輕鬆走回飯店！
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="bg-[#efe4ce] border-t border-[#e2d3b8] px-4 py-2.5 flex items-center justify-between text-xs text-[#6d5943]">
+        <span>住宿基地：上野飯店</span>
+        <span>預估交通／餐飲以日圓現場為主</span>
+      </div>
+    </div></section><section id="day-panel-2" class="day-panel hidden"><div class="paper-texture rounded-3xl border-2 border-[#e2d3b8] shadow-xl overflow-hidden text-[#3b2f24]">
+      <!-- Header -->
+      <div class="bg-gradient-to-r from-[#1b5e8a] via-[#2678ab] to-[#3b93c4] text-[#fffaf0] px-5 py-4 relative overflow-hidden">
+        <div class="absolute -right-4 -top-4 w-24 h-24 rounded-full bg-white/10"></div>
+        <div class="absolute right-7 bottom-1.5 text-2xl opacity-85">🎆</div>
+        <div class="flex items-center gap-2 text-xs font-medium tracking-wider opacity-90">
+          <span class="bg-[#fffaf0]/20 px-2 py-0.5 rounded-full">DAY 2</span>
+          <span>2026 / 12 / 11（五）</span>
+        </div>
+        <h1 class="text-lg font-bold mt-1 leading-snug tracking-wide">
+          東京迪士尼海洋全日 → 鴨 to 蔥宵夜
+        </h1>
+        <p class="text-xs text-[#e0f2fe] mt-0.5">
+          八丁堀轉乘省力路線・夢幻泉鄉・聖誕煙火・24H 鴨肉拉麵
+        </p>
+      </div>
+
+      <!-- Detailed Tokyo East & Bayfront Map -->
+      <div class="relative px-3 pt-3 pb-2">
+        <div class="rounded-2xl border border-[#dfd0b4] bg-[#f4ebd9] overflow-hidden shadow-inner">
+          <svg id="d2-tokyoMap" viewBox="0 0 400 350" class="w-full h-auto block select-none" role="img" aria-label="東京都心與舞濱迪士尼海洋 Day 2 行程地圖">
+            <defs>
+              <linearGradient id="d2-bayGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#c4e1ed" />
+                <stop offset="100%" stop-color="#a5cde0" />
+              </linearGradient>
+              <filter id="d2-softShadow" x="-10%" y="-10%" width="120%" height="120%">
+                <feDropShadow dx="0" dy="1.5" stdDeviation="1.5" flood-color="#5c4730" flood-opacity="0.18" />
+              </filter>
+              <marker id="d2-arrowBlue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#1d6fa5" />
+              </marker>
+              <marker id="d2-arrowGold" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#b87a14" />
+              </marker>
+            </defs>
+
+            <rect width="400" height="350" fill="#efe4ce" />
+
+            <!-- Urban Grid -->
+            <g stroke="#e3d5ba" stroke-width="0.8" opacity="0.7">
+              <line x1="0" y1="70" x2="400" y2="70" />
+              <line x1="0" y1="140" x2="400" y2="140" />
+              <line x1="0" y1="210" x2="400" y2="210" />
+              <line x1="0" y1="280" x2="400" y2="280" />
+              <line x1="80" y1="0" x2="80" y2="350" />
+              <line x1="160" y1="0" x2="160" y2="350" />
+              <line x1="240" y1="0" x2="240" y2="350" />
+              <line x1="320" y1="0" x2="320" y2="350" />
+            </g>
+
+            <!-- Tokyo Bay (bottom & southeast) -->
+            <path d="M 85 350 C 115 305, 165 275, 225 270 C 265 268, 290 285, 325 280 C 360 274, 382 260, 400 250 L 400 350 Z" fill="url(#d2-bayGrad)" stroke="#95bdd1" stroke-width="1.5" />
+            <!-- Maihama / Urayasu Peninsula -->
+            <path d="M 295 250 C 320 242, 358 242, 378 265 C 386 276, 372 292, 342 290 C 312 288, 288 268, 295 250 Z" fill="#efe4ce" stroke="#c8b798" stroke-width="1.2" />
+            <text x="195" y="328" text-anchor="middle" font-size="12" fill="#43738a" font-weight="600">東京灣</text>
+
+            <!-- Sumida River & Arakawa River -->
+            <path d="M 162 0 C 165 65, 168 125, 158 180 C 148 232, 134 275, 122 315" fill="none" stroke="#b5d8e8" stroke-width="8" stroke-linecap="round" />
+            <text x="148" y="242" text-anchor="middle" font-size="12" fill="#518299" transform="rotate(-76 148 242)">隅田川</text>
+            <path d="M 248 0 C 254 80, 260 165, 256 268" fill="none" stroke="#b5d8e8" stroke-width="7" stroke-linecap="round" />
+            <text x="242" y="138" text-anchor="middle" font-size="12" fill="#518299" transform="rotate(-87 242 138)">荒川</text>
+
+            <!-- Imperial Palace & Ueno Park -->
+            <path d="M 46 150 C 58 138, 80 140, 88 152 C 94 166, 86 184, 68 186 C 50 188, 38 168, 46 150 Z" fill="#c7deb0" stroke="#8fb3d4" stroke-width="3" />
+            <text x="67" y="167" text-anchor="middle" font-size="12" fill="#4d6b38" font-weight="700">皇居</text>
+
+            <ellipse cx="105" cy="56" rx="22" ry="15" fill="#c3dca8" stroke="#96b877" stroke-width="1.2" />
+            <ellipse cx="97" cy="60" rx="8" ry="5" fill="#9fcde0" />
+
+            <!-- Context Landmarks -->
+            <g fill="#73604c" font-size="12">
+              <circle cx="96" cy="158" r="3.5" fill="#8c7862" />
+              <text x="72" y="142" text-anchor="middle">東京站</text>
+              <text x="48" y="198" text-anchor="middle" fill="#9a5c3a">免走長通道</text>
+
+              <circle cx="116" cy="126" r="3" fill="#8c7862" />
+              <text x="128" y="130" text-anchor="start">秋葉原</text>
+
+              <circle cx="110" cy="206" r="3" fill="#8c7862" />
+              <text x="95" y="218" text-anchor="end">銀座</text>
+
+              <circle cx="176" cy="48" r="3" fill="#8c7862" />
+              <text x="190" y="52" text-anchor="start">淺草・晴空塔</text>
+
+              <text x="208" y="264" text-anchor="middle">台場／豐洲</text>
+            </g>
+
+            <!-- Hibiya Line (Ueno -> Hatchobori) -->
+            <path id="d2-path-1a" d="M 106 72 L 108 118 L 134 188" fill="none" stroke="#1d6fa5" stroke-width="3.2" class="route-dash" marker-end="url(#d2-arrowBlue)" />
+            <g transform="translate(68, 108)" filter="url(#d2-softShadow)">
+              <rect x="-38" y="-11" width="76" height="22" rx="11" fill="#fffaf0" stroke="#1d6fa5" stroke-width="1.2" />
+              <text x="0" y="4" text-anchor="middle" font-size="12" font-weight="700" fill="#1b5e8a">日比谷線</text>
+            </g>
+
+            <!-- Keiyo Line (Hatchobori -> Maihama) -->
+            <path id="d2-path-1b" d="M 146 196 Q 230 202, 326 254" fill="none" stroke="#1d6fa5" stroke-width="3.2" class="route-dash" marker-end="url(#d2-arrowBlue)" />
+            <g transform="translate(232, 198)" filter="url(#d2-softShadow)">
+              <rect x="-52" y="-12" width="104" height="22" rx="11" fill="#fffaf0" stroke="#1d6fa5" stroke-width="1.2" />
+              <text x="0" y="4" text-anchor="middle" font-size="12" font-weight="700" fill="#1b5e8a">京葉線 約48分</text>
+            </g>
+
+            <!-- Return Route (Maihama -> Hatchobori -> Ueno Okachimachi) -->
+            <path id="d2-path-2" d="M 322 268 Q 220 226, 140 204 Q 126 150, 114 84" fill="none" stroke="#b87a14" stroke-width="2.8" class="route-dash" marker-end="url(#d2-arrowGold)" />
+            <g transform="translate(228, 236)" filter="url(#d2-softShadow)">
+              <rect x="-46" y="-12" width="92" height="22" rx="11" fill="#fffaf0" stroke="#b87a14" stroke-width="1.2" />
+              <text x="0" y="4" text-anchor="middle" font-size="12" font-weight="700" fill="#9a640a">回程 約50分</text>
+            </g>
+
+            <!-- Pins -->
+            <!-- Ueno / Okachimachi -->
+            <g class="map-pin cursor-pointer" data-step="1" transform="translate(106, 62)">
+              <circle cx="0" cy="0" r="16" fill="#1d6fa5" stroke="#fffaf0" stroke-width="2.5" filter="url(#d2-softShadow)" />
+              <text x="0" y="4" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">1・6</text>
+              <text x="2" y="-21" text-anchor="middle" font-size="12" font-weight="700" fill="#1b5e8a">上野／鴨to蔥 🍜</text>
+            </g>
+
+            <!-- Hatchobori Transfer -->
+            <g class="map-pin cursor-pointer" data-step="1" transform="translate(138, 194)">
+              <circle cx="0" cy="0" r="10" fill="#fffaf0" stroke="#1d6fa5" stroke-width="2.5" filter="url(#d2-softShadow)" />
+              <text x="-4" y="22" text-anchor="middle" font-size="12" font-weight="700" fill="#1b5e8a">八丁堀轉乘</text>
+            </g>
+
+            <!-- Tokyo DisneySea -->
+            <g class="map-pin cursor-pointer" data-step="2" transform="translate(338, 262)">
+              <circle cx="0" cy="0" r="17" fill="#d94862" stroke="#fffaf0" stroke-width="2.5" filter="url(#d2-softShadow)" />
+              <text x="0" y="4" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">2–4</text>
+              <text x="-8" y="-22" text-anchor="middle" font-size="12" font-weight="700" fill="#a82841">東京迪士尼海洋 🏰</text>
+            </g>
+
+            <!-- Compass & Legend -->
+            <g transform="translate(26, 26)">
+              <circle cx="0" cy="0" r="14" fill="#fffaf0" fill-opacity="0.9" stroke="#cbb896" />
+              <text x="0" y="-2" text-anchor="middle" font-size="12" font-weight="700" fill="#1b5e8a">N</text>
+              <text x="0" y="10" text-anchor="middle" font-size="12" fill="#7a6650">↑</text>
+            </g>
+            <g transform="translate(12, 320)">
+              <rect x="0" y="-14" width="150" height="24" rx="8" fill="#fffaf0" fill-opacity="0.92" stroke="#dfd0b4" />
+              <text x="10" y="2" font-size="12" fill="#5c4730">往東南約 14 km 抵舞濱</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Timeline Cards -->
+      <div class="px-3.5 pb-4 space-y-2.5">
+        <div class="stop-card rounded-2xl bg-[#fffdf8] border border-[#e5d8c1] p-3 cursor-pointer" data-step="1">
+          <div class="flex items-start gap-2.5">
+            <span class="shrink-0 w-6 h-6 rounded-full bg-[#1d6fa5] text-white text-xs font-bold flex items-center justify-center mt-0.5">1</span>
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center justify-between gap-1">
+                <h2 class="text-sm font-bold">上野 → 東京迪士尼海洋</h2>
+                <span class="text-xs font-semibold text-[#1b5e8a] bg-[#e6f2fa] px-2 py-0.5 rounded-full">07:10 - 08:00</span>
+              </div>
+              <p class="text-xs text-[#6d5943] mt-1">🚇 <span class="font-semibold">交通：</span>日比谷線至「八丁堀站」轉 JR 京葉線至舞濱，再搭迪士尼度假區線（共約 46–50 分鐘）</p>
+              <p class="text-xs text-[#7d6852] mt-0.5">💡 避開東京站超長轉乘通道，建議 08:00 前抵達排隊安檢。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="stop-card rounded-2xl bg-[#fffdf8] border border-[#e5d8c1] p-3 cursor-pointer" data-step="2">
+          <div class="flex items-start gap-2.5">
+            <span class="shrink-0 w-6 h-6 rounded-full bg-[#d94862] text-white text-xs font-bold flex items-center justify-center mt-0.5">2</span>
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center justify-between gap-1">
+                <h2 class="text-sm font-bold">上午場：搶攻夢幻泉鄉</h2>
+                <span class="text-xs font-semibold text-[#a82841] bg-[#fdebf0] px-2 py-0.5 rounded-full">09:00 - 12:30</span>
+              </div>
+              <p class="text-xs text-[#6d5943] mt-1">🚶 <span class="font-semibold">活動：</span>園區內步行｜入園第一時間開 App 搶夢幻泉鄉設施／DPA／PP</p>
+              <p class="text-xs text-[#7d6852] mt-0.5">🧣 海風冷，務必戴圍巾手套並備妥暖暖包。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="stop-card rounded-2xl bg-[#fffdf8] border border-[#e5d8c1] p-3 cursor-pointer" data-step="3">
+          <div class="flex items-start gap-2.5">
+            <span class="shrink-0 w-6 h-6 rounded-full bg-[#d94862] text-white text-xs font-bold flex items-center justify-center mt-0.5">3</span>
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center justify-between gap-1">
+                <h2 class="text-sm font-bold">午後遊樂設施＆聖誕限定活動</h2>
+                <span class="text-xs font-semibold text-[#a82841] bg-[#fdebf0] px-2 py-0.5 rounded-full">12:30 - 18:30</span>
+              </div>
+              <p class="text-xs text-[#6d5943] mt-1">🚂 <span class="font-semibold">園區移動：</span>步行／渡輪／電氣化鐵路</p>
+              <p class="text-xs text-[#7d6852] mt-0.5">🎄 25 週年「閃耀歡騰」＋迪士尼聖誕節雙重活動，彈性安排午餐與下午茶。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="stop-card rounded-2xl bg-[#fffdf8] border border-[#e5d8c1] p-3 cursor-pointer" data-step="4">
+          <div class="flex items-start gap-2.5">
+            <span class="shrink-0 w-6 h-6 rounded-full bg-[#d94862] text-white text-xs font-bold flex items-center justify-center mt-0.5">4</span>
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center justify-between gap-1">
+                <h2 class="text-sm font-bold">堅信！～夢想之海～ ＆ 聖誕煙火</h2>
+                <span class="text-xs font-semibold text-[#a82841] bg-[#fdebf0] px-2 py-0.5 rounded-full">19:30 - 20:45</span>
+              </div>
+              <p class="text-xs text-[#6d5943] mt-1">🎆 <span class="font-semibold">重點：</span>19:30 地中海港灣水上秀；20:30 聖誕煙火</p>
+              <p class="text-xs text-[#7d6852] mt-0.5">✨ 鴨 to 蔥 24 小時營業，不需提早離園，安心看完煙火再走！</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="stop-card rounded-2xl bg-[#fffdf8] border border-[#e5d8c1] p-3 cursor-pointer" data-step="5">
+          <div class="flex items-start gap-2.5">
+            <span class="shrink-0 w-6 h-6 rounded-full bg-[#b87a14] text-white text-xs font-bold flex items-center justify-center mt-0.5">5</span>
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center justify-between gap-1">
+                <h2 class="text-sm font-bold">迪士尼海洋 → 上野御徒町</h2>
+                <span class="text-xs font-semibold text-[#9a640a] bg-[#fef3e2] px-2 py-0.5 rounded-full">21:00 - 21:55</span>
+              </div>
+              <p class="text-xs text-[#6d5943] mt-1">🚇 <span class="font-semibold">交通：</span>度假區線 → 京葉線至八丁堀 → 日比谷線至上野／仲御徒町（約 50 分鐘）</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="stop-card rounded-2xl bg-[#fffdf8] border border-[#e5d8c1] p-3 cursor-pointer" data-step="6">
+          <div class="flex items-start gap-2.5">
+            <span class="shrink-0 w-6 h-6 rounded-full bg-[#1d6fa5] text-white text-xs font-bold flex items-center justify-center mt-0.5">6</span>
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center justify-between gap-1">
+                <h2 class="text-sm font-bold">宵夜：鴨 to 蔥（上野御徒町本店）</h2>
+                <span class="text-xs font-semibold text-[#1b5e8a] bg-[#e6f2fa] px-2 py-0.5 rounded-full">22:00 - 23:00</span>
+              </div>
+              <p class="text-xs text-[#6d5943] mt-1">🍜 <span class="font-semibold">交通：</span>出站步行 3 分鐘，吃完步行回飯店（約 500 m）</p>
+              <p class="text-xs text-[#7d6852] mt-0.5">💴 24 小時營業｜點餐機【僅收現金】，深夜排隊人潮最少！</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-[#efe4ce] border-t border-[#e2d3b8] px-4 py-2.5 flex items-center justify-between text-xs text-[#6d5943]">
+        <span>住宿基地：上野飯店</span>
+        <span>門票＆App 已備妥</span>
+      </div>
+    </div></section><section id="day-panel-3" class="day-panel hidden"><div class="paper-texture rounded-3xl border-2 border-[#e2d3b8] shadow-xl overflow-hidden text-[#3b2f24]">
+      <!-- Header -->
+      <div class="bg-gradient-to-r from-[#8c4a12] via-[#b45309] to-[#d97706] text-[#fffaf0] px-5 py-4 relative overflow-hidden">
+        <div class="absolute -right-4 -top-4 w-24 h-24 rounded-full bg-white/10"></div>
+        <div class="absolute right-7 bottom-1.5 text-2xl opacity-85">🗼</div>
+        <div class="flex items-center gap-2 text-xs font-medium tracking-wider opacity-90">
+          <span class="bg-[#fffaf0]/20 px-2 py-0.5 rounded-full">DAY 3</span>
+          <span>2026 / 12 / 12（六）</span>
+        </div>
+        <h1 class="text-lg font-bold mt-1 leading-snug tracking-wide">
+          澀谷 → 原宿 → 表參道 → 六本木 → 東京鐵塔
+        </h1>
+        <p class="text-xs text-[#fef3c7] mt-0.5">
+          單向順逛不折返・計程車省時串聯雙點燈＆聖誕市集
+        </p>
+      </div>
+
+      <!-- Detailed Central-Southwest Tokyo Map -->
+      <div class="relative px-3 pt-3 pb-2">
+        <div class="rounded-2xl border border-[#dfd0b4] bg-[#f4ebd9] overflow-hidden shadow-inner">
+          <svg id="d3-tokyoMap" viewBox="0 0 400 360" class="w-full h-auto block select-none" role="img" aria-label="東京都心西南側 Day 3 行程插畫地圖">
+            <defs>
+              <linearGradient id="d3-bayGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#c4e1ed" />
+                <stop offset="100%" stop-color="#add2e3" />
+              </linearGradient>
+              <filter id="d3-softShadow" x="-10%" y="-10%" width="120%" height="120%">
+                <feDropShadow dx="0" dy="1.5" stdDeviation="1.5" flood-color="#5c4730" flood-opacity="0.18" />
+              </filter>
+              <marker id="d3-arrowOrange" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#c25e00" />
+              </marker>
+              <marker id="d3-arrowBlue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#1d6fa5" />
+              </marker>
+              <marker id="d3-arrowRed" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#c84b31" />
+              </marker>
+            </defs>
+
+            <rect width="400" height="360" fill="#efe4ce" />
+
+            <!-- Grid -->
+            <g stroke="#e3d5ba" stroke-width="0.8" opacity="0.7">
+              <line x1="0" y1="72" x2="400" y2="72" />
+              <line x1="0" y1="144" x2="400" y2="144" />
+              <line x1="0" y1="216" x2="400" y2="216" />
+              <line x1="0" y1="288" x2="400" y2="288" />
+              <line x1="80" y1="0" x2="80" y2="360" />
+              <line x1="160" y1="0" x2="160" y2="360" />
+              <line x1="240" y1="0" x2="240" y2="360" />
+              <line x1="320" y1="0" x2="320" y2="360" />
+            </g>
+
+            <!-- Tokyo Bay bottom right -->
+            <path d="M 270 360 C 292 318, 330 294, 400 286 L 400 360 Z" fill="url(#d3-bayGrad)" stroke="#9fc4d6" stroke-width="1.5" />
+            <text x="348" y="336" text-anchor="middle" font-size="12" fill="#4f7c91" font-weight="600">東京灣</text>
+
+            <!-- Parks -->
+            <!-- Yoyogi Park & Meiji Jingu -->
+            <ellipse cx="92" cy="148" rx="34" ry="26" fill="#c7deb0" stroke="#96b877" stroke-width="1.2" />
+            <text x="86" y="146" text-anchor="middle" font-size="12" fill="#4d6b38" font-weight="600">代代木公園</text>
+            <text x="86" y="160" text-anchor="middle" font-size="12" fill="#4d6b38">明治神宮</text>
+
+            <!-- Shinjuku Gyoen -->
+            <ellipse cx="144" cy="96" rx="20" ry="12" fill="#cfe2b9" />
+            <text x="144" y="80" text-anchor="middle" font-size="12" fill="#5a7545">新宿</text>
+
+            <!-- Imperial Palace -->
+            <path d="M 235 128 C 248 116, 274 116, 282 130 C 288 144, 278 164, 260 166 C 240 168, 228 148, 235 128 Z" fill="#c7deb0" stroke="#8fb3d4" stroke-width="3" />
+            <text x="258" y="146" text-anchor="middle" font-size="12" fill="#4d6b38" font-weight="700">皇居</text>
+
+            <!-- Shiba Park -->
+            <ellipse cx="268" cy="280" rx="20" ry="14" fill="#cfe2b9" stroke="#a6c48a" stroke-width="1" />
+
+            <!-- Ueno Park (top-right inset/corner) -->
+            <ellipse cx="344" cy="48" rx="22" ry="14" fill="#c3dca8" stroke="#96b877" stroke-width="1.2" />
+
+            <!-- Reference Landmarks -->
+            <g fill="#73604c" font-size="12">
+              <circle cx="310" cy="144" r="3" fill="#8c7862" />
+              <text x="320" y="148" text-anchor="start">東京站</text>
+              <circle cx="305" cy="186" r="3" fill="#8c7862" />
+              <text x="316" y="190" text-anchor="start">銀座</text>
+              <circle cx="294" cy="242" r="2.8" fill="#8c7862" />
+              <text x="304" y="246" text-anchor="start">神谷町</text>
+              <circle cx="250" cy="304" r="2.8" fill="#8c7862" />
+              <text x="238" y="318" text-anchor="middle">赤羽橋</text>
+            </g>
+
+            <!-- Route 1: Ueno -> Shibuya (Ginza Line ~28-30m) -->
+            <path id="d3-path-1" d="M 332 60 Q 210 138, 92 248" fill="none" stroke="#c25e00" stroke-width="3" class="route-dash" marker-end="url(#d3-arrowOrange)" />
+            <g transform="translate(204, 152)" filter="url(#d3-softShadow)">
+              <rect x="-46" y="-12" width="92" height="22" rx="11" fill="#fffaf0" stroke="#c25e00" stroke-width="1.2" />
+              <text x="0" y="4" text-anchor="middle" font-size="12" font-weight="700" fill="#9a4a00">銀座線 30分</text>
+            </g>
+
+            <!-- Route 2: Shibuya -> Harajuku LBWK -> Omotesando Hills (Walking) -->
+            <path id="d3-path-2" d="M 84 242 Q 96 202, 122 184 L 160 198" fill="none" stroke="#2d7a78" stroke-width="3" class="route-dash" marker-end="url(#d3-arrowBlue)" />
+            <g transform="translate(114, 212)" filter="url(#d3-softShadow)">
+              <rect x="-36" y="-11" width="72" height="22" rx="11" fill="#fffaf0" stroke="#2d7a78" stroke-width="1.2" />
+              <text x="0" y="4" text-anchor="middle" font-size="12" font-weight="700" fill="#23615f">貓街步行</text>
+            </g>
+
+            <!-- Route 3: Omotesando -> Roppongi Hills (Taxi 6m) -->
+            <path id="d3-path-3" d="M 168 206 Q 186 240, 206 254" fill="none" stroke="#1d6fa5" stroke-width="3" class="route-dash" marker-end="url(#d3-arrowBlue)" />
+            <g transform="translate(152, 246)" filter="url(#d3-softShadow)">
+              <rect x="-42" y="-11" width="84" height="22" rx="11" fill="#fffaf0" stroke="#1d6fa5" stroke-width="1.2" />
+              <text x="0" y="4" text-anchor="middle" font-size="12" font-weight="700" fill="#1b5e8a">計程車 6分</text>
+            </g>
+
+            <!-- Route 4: Roppongi -> Azabudai / Tokyo Tower (Taxi 5m) -->
+            <path id="d3-path-4" d="M 218 260 L 266 274" fill="none" stroke="#c84b31" stroke-width="3" class="route-dash" marker-end="url(#d3-arrowRed)" />
+            <g transform="translate(234, 294)" filter="url(#d3-softShadow)">
+              <rect x="-42" y="-11" width="84" height="22" rx="11" fill="#fffaf0" stroke="#c84b31" stroke-width="1.2" />
+              <text x="0" y="4" text-anchor="middle" font-size="12" font-weight="700" fill="#b83b2b">計程車 5分</text>
+            </g>
+
+            <!-- Route 5: Tokyo Tower -> Ueno return (~25-30m) -->
+            <path id="d3-path-5" d="M 284 266 Q 344 185, 344 68" fill="none" stroke="#b87a14" stroke-width="2.8" class="route-dash" marker-end="url(#d3-arrowOrange)" />
+            <g transform="translate(342, 214)" filter="url(#d3-softShadow)">
+              <rect x="-46" y="-12" width="92" height="22" rx="11" fill="#fffaf0" stroke="#b87a14" stroke-width="1.2" />
+              <text x="0" y="4" text-anchor="middle" font-size="12" font-weight="700" fill="#9a640a">直達上野 28分</text>
+            </g>
+
+            <!-- Pins -->
+            <g class="map-pin cursor-pointer" data-step="1" transform="translate(344, 48)">
+              <circle cx="0" cy="0" r="14" fill="#8c4a12" stroke="#fffaf0" stroke-width="2.5" filter="url(#d3-softShadow)" />
+              <text x="0" y="4" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">起終</text>
+              <text x="-30" y="-18" text-anchor="middle" font-size="12" font-weight="700" fill="#5c320b">上野飯店</text>
+            </g>
+
+            <g class="map-pin cursor-pointer" data-step="2" transform="translate(82, 254)">
+              <circle cx="0" cy="0" r="15" fill="#c25e00" stroke="#fffaf0" stroke-width="2.5" filter="url(#d3-softShadow)" />
+              <text x="0" y="4" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">2</text>
+              <text x="-4" y="29" text-anchor="middle" font-size="12" font-weight="700" fill="#8c4a12">澀谷 mont-bell 🎒</text>
+            </g>
+
+            <g class="map-pin cursor-pointer" data-step="3" transform="translate(122, 180)">
+              <circle cx="0" cy="0" r="14" fill="#2d7a78" stroke="#fffaf0" stroke-width="2.5" filter="url(#d3-softShadow)" />
+              <text x="0" y="4" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">3</text>
+              <text x="-6" y="-19" text-anchor="middle" font-size="12" font-weight="700" fill="#23615f">原宿 LBWK 🏎️</text>
+            </g>
+
+            <g class="map-pin cursor-pointer" data-step="4" transform="translate(166, 200)">
+              <circle cx="0" cy="0" r="15" fill="#2d7a78" stroke="#fffaf0" stroke-width="2.5" filter="url(#d3-softShadow)" />
+              <text x="0" y="4" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">4・5</text>
+              <text x="24" y="-19" text-anchor="middle" font-size="12" font-weight="700" fill="#23615f">表參道點燈 ✨</text>
+            </g>
+
+            <g class="map-pin cursor-pointer" data-step="6" transform="translate(212, 256)">
+              <circle cx="0" cy="0" r="15" fill="#1d6fa5" stroke="#fffaf0" stroke-width="2.5" filter="url(#d3-softShadow)" />
+              <text x="0" y="4" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">6・7</text>
+              <text x="-12" y="-19" text-anchor="middle" font-size="12" font-weight="700" fill="#1b5e8a">六本木・鰻魚飯</text>
+            </g>
+
+            <g class="map-pin cursor-pointer" data-step="8" transform="translate(274, 274)">
+              <circle cx="0" cy="0" r="15" fill="#c84b31" stroke="#fffaf0" stroke-width="2.5" filter="url(#d3-softShadow)" />
+              <text x="0" y="4" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">8</text>
+              <text x="20" y="-19" text-anchor="middle" font-size="12" font-weight="700" fill="#b83b2b">東京鐵塔 🗼</text>
+            </g>
+
+            <!-- Compass -->
+            <g transform="translate(26, 26)">
+              <circle cx="0" cy="0" r="14" fill="#fffaf0" fill-opacity="0.9" stroke="#cbb896" />
+              <text x="0" y="-2" text-anchor="middle" font-size="12" font-weight="700" fill="#8c4a12">N</text>
+              <text x="0" y="10" text-anchor="middle" font-size="12" fill="#7a6650">↑</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Timeline Cards -->
+      <div class="px-3.5 pb-4 space-y-2.5">
+        <div class="stop-card rounded-2xl bg-[#fffdf8] border border-[#e5d8c1] p-3 cursor-pointer" data-step="1">
+          <div class="flex items-start gap-2.5">
+            <span class="shrink-0 w-6 h-6 rounded-full bg-[#c25e00] text-white text-xs font-bold flex items-center justify-center mt-0.5">1</span>
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center justify-between gap-1">
+                <h2 class="text-sm font-bold">上野 → 澀谷（睡飽出發）</h2>
+                <span class="text-xs font-semibold text-[#9a4a00] bg-[#fef3e2] px-2 py-0.5 rounded-full">10:00 - 10:30</span>
+              </div>
+              <p class="text-xs text-[#6d5943] mt-1">🚇 <span class="font-semibold">交通：</span>東京 Metro 銀座線直達「澀谷站」（約 28–30 分鐘｜往西南 10.5 km）</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="stop-card rounded-2xl bg-[#fffdf8] border border-[#e5d8c1] p-3 cursor-pointer" data-step="2">
+          <div class="flex items-start gap-2.5">
+            <span class="shrink-0 w-6 h-6 rounded-full bg-[#c25e00] text-white text-xs font-bold flex items-center justify-center mt-0.5">2</span>
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center justify-between gap-1">
+                <h2 class="text-sm font-bold">澀谷逛街＆ mont-bell 旗艦店、午餐</h2>
+                <span class="text-xs font-semibold text-[#9a4a00] bg-[#fef3e2] px-2 py-0.5 rounded-full">10:30 - 13:00</span>
+              </div>
+              <p class="text-xs text-[#6d5943] mt-1">🎒 <span class="font-semibold">活動：</span>4 層樓旗艦店（10:30 開門）；若怕提重物可改留到 D6 去御徒町店買齊。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="stop-card rounded-2xl bg-[#fffdf8] border border-[#e5d8c1] p-3 cursor-pointer" data-step="3">
+          <div class="flex items-start gap-2.5">
+            <span class="shrink-0 w-6 h-6 rounded-full bg-[#2d7a78] text-white text-xs font-bold flex items-center justify-center mt-0.5">3</span>
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center justify-between gap-1">
+                <h2 class="text-sm font-bold">貓街散步 → 原宿 LBWK</h2>
+                <span class="text-xs font-semibold text-[#23615f] bg-[#e6f4f3] px-2 py-0.5 rounded-full">13:00 - 14:45</span>
+              </div>
+              <p class="text-xs text-[#6d5943] mt-1">🚶 <span class="font-semibold">交通：</span>沿潮流貓街往東北步行約 15–18 分鐘（1.3 km）逛潮牌至 LIBERTY WALK。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="stop-card rounded-2xl bg-[#fffdf8] border border-[#e5d8c1] p-3 cursor-pointer" data-step="4">
+          <div class="flex items-start gap-2.5">
+            <span class="shrink-0 w-6 h-6 rounded-full bg-[#2d7a78] text-white text-xs font-bold flex items-center justify-center mt-0.5">4</span>
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center justify-between gap-1">
+                <h2 class="text-sm font-bold">表參道之丘 ＆ 香檳金聖誕點燈</h2>
+                <span class="text-xs font-semibold text-[#23615f] bg-[#e6f4f3] px-2 py-0.5 rounded-full">14:50 - 17:15</span>
+              </div>
+              <p class="text-xs text-[#6d5943] mt-1">✨ <span class="font-semibold">交通＆活動：</span>步行 5 分鐘至表參道之丘，16:30 走出商場正好迎接櫸木大道日落點燈！</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="stop-card rounded-2xl bg-[#fffdf8] border border-[#e5d8c1] p-3 cursor-pointer" data-step="6">
+          <div class="flex items-start gap-2.5">
+            <span class="shrink-0 w-6 h-6 rounded-full bg-[#1d6fa5] text-white text-xs font-bold flex items-center justify-center mt-0.5">5</span>
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center justify-between gap-1">
+                <h2 class="text-sm font-bold">六本木新城：櫸樹坂點燈＆聖誕市集</h2>
+                <span class="text-xs font-semibold text-[#1b5e8a] bg-[#e6f2fa] px-2 py-0.5 rounded-full">17:15 - 18:50</span>
+              </div>
+              <p class="text-xs text-[#6d5943] mt-1">🚕 <span class="font-semibold">交通：</span>表參道搭計程車僅約 6 分鐘（約 ¥1,100–1,300）</p>
+              <p class="text-xs text-[#7d6852] mt-0.5">📸 藍白燈海＋東京鐵塔同框（22:00 熄燈，聖誕市集至 21:00）。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="stop-card rounded-2xl bg-[#fffdf8] border border-[#e5d8c1] p-3 cursor-pointer" data-step="6">
+          <div class="flex items-start gap-2.5">
+            <span class="shrink-0 w-6 h-6 rounded-full bg-[#1d6fa5] text-white text-xs font-bold flex items-center justify-center mt-0.5">6</span>
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center justify-between gap-1">
+                <h2 class="text-sm font-bold">晚餐：鰻の成瀬 六本木店</h2>
+                <span class="text-xs font-semibold text-[#1b5e8a] bg-[#e6f2fa] px-2 py-0.5 rounded-full">19:00 - 20:10</span>
+              </div>
+              <p class="text-xs text-[#6d5943] mt-1">🍱 <span class="font-semibold">交通：</span>六本木新城步行約 8 分鐘（600 m）｜高 CP 值日本鰻魚飯。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="stop-card rounded-2xl bg-[#fffdf8] border border-[#e5d8c1] p-3 cursor-pointer" data-step="8">
+          <div class="flex items-start gap-2.5">
+            <span class="shrink-0 w-6 h-6 rounded-full bg-[#c84b31] text-white text-xs font-bold flex items-center justify-center mt-0.5">7</span>
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center justify-between gap-1">
+                <h2 class="text-sm font-bold">麻布台之丘市集＆東京鐵塔 → 回上野</h2>
+                <span class="text-xs font-semibold text-[#b83b2b] bg-[#fdece8] px-2 py-0.5 rounded-full">20:15 - 22:05</span>
+              </div>
+              <p class="text-xs text-[#6d5943] mt-1">🚕 <span class="font-semibold">交通：</span>計程車約 5 分鐘至麻布台之丘（市集至 21:00）→ 步行 10 分鐘至芝公園／東京鐵塔</p>
+              <p class="text-xs text-[#7d6852] mt-0.5">🚇 21:35 由日比谷線「神谷町站」或大江戶線「赤羽橋站」一車直達回上野（約 25–30 分鐘）。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-[#efe4ce] border-t border-[#e2d3b8] px-4 py-2.5 flex items-center justify-between text-xs text-[#6d5943]">
+        <span>住宿基地：上野飯店</span>
+        <span>雙計程車捷徑省下大量步行</span>
+      </div>
+    </div></section><section id="day-panel-4" class="day-panel hidden"><div class="paper-texture rounded-3xl border-2 border-[#e2d3b8] shadow-xl overflow-hidden text-[#3b2f24]">
+      <!-- Header -->
+      <div class="bg-gradient-to-r from-[#245953] via-[#2c6e49] to-[#3a8b5c] text-[#fffaf0] px-5 py-4 relative overflow-hidden">
+        <div class="absolute -right-4 -top-4 w-24 h-24 rounded-full bg-white/10"></div>
+        <div class="absolute right-7 bottom-1.5 text-2xl opacity-85">🗻</div>
+        <div class="flex items-center gap-2 text-xs font-medium tracking-wider opacity-90">
+          <span class="bg-[#fffaf0]/20 px-2 py-0.5 rounded-full">DAY 4</span>
+          <span>2026 / 12 / 13（日）</span>
+        </div>
+        <h1 class="text-lg font-bold mt-1 leading-snug tracking-wide">
+          富士山一日遊 → 熱騰騰松葉蟹腳大餐
+        </h1>
+        <p class="text-xs text-[#dcfce7] mt-0.5">
+          河口湖／忍野八海・冬季高能見度・晚餐 4 大松葉蟹方案
+        </p>
+      </div>
+
+      <!-- Detailed Central Tokyo + Non-equidistant Mt. Fuji Inset -->
+      <div class="relative px-3 pt-3 pb-2">
+        <div class="rounded-2xl border border-[#dfd0b4] bg-[#f4ebd9] overflow-hidden shadow-inner">
+          <svg id="d4-tokyoMap" viewBox="0 0 400 350" class="w-full h-auto block select-none" role="img" aria-label="東京都心與富士山 Day 4 行程插畫地圖">
+            <defs>
+              <linearGradient id="d4-bayGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#c4e1ed" />
+                <stop offset="100%" stop-color="#add2e3" />
+              </linearGradient>
+              <filter id="d4-softShadow" x="-10%" y="-10%" width="120%" height="120%">
+                <feDropShadow dx="0" dy="1.5" stdDeviation="1.5" flood-color="#5c4730" flood-opacity="0.18" />
+              </filter>
+              <marker id="d4-arrowGreen" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#2c6e49" />
+              </marker>
+              <marker id="d4-arrowRed" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#c84b31" />
+              </marker>
+            </defs>
+
+            <rect width="400" height="350" fill="#efe4ce" />
+
+            <!-- Grid -->
+            <g stroke="#e3d5ba" stroke-width="0.8" opacity="0.7">
+              <line x1="0" y1="70" x2="400" y2="70" />
+              <line x1="0" y1="140" x2="400" y2="140" />
+              <line x1="0" y1="210" x2="400" y2="210" />
+              <line x1="0" y1="280" x2="400" y2="280" />
+              <line x1="80" y1="0" x2="80" y2="350" />
+              <line x1="160" y1="0" x2="160" y2="350" />
+              <line x1="240" y1="0" x2="240" y2="350" />
+              <line x1="320" y1="0" x2="320" y2="350" />
+            </g>
+
+            <!-- Tokyo Bay -->
+            <path d="M 210 350 C 235 310, 275 288, 330 282 C 365 278, 385 284, 400 294 L 400 350 Z" fill="url(#d4-bayGrad)" stroke="#9fc4d6" stroke-width="1.5" />
+            <text x="330" y="328" text-anchor="middle" font-size="12" fill="#4f7c91" font-weight="600">東京灣</text>
+
+            <!-- Sumida River -->
+            <path d="M 342 0 C 335 75, 324 140, 312 200 C 304 240, 294 275, 282 300" fill="none" stroke="#b5d8e8" stroke-width="8" stroke-linecap="round" />
+
+            <!-- Imperial Palace & Ueno Park -->
+            <path d="M 206 168 C 220 156, 246 156, 254 170 C 262 184, 252 204, 232 206 C 212 208, 198 188, 206 168 Z" fill="#c7deb0" stroke="#8fb3d4" stroke-width="3" />
+            <text x="230" y="186" text-anchor="middle" font-size="12" fill="#4d6b38" font-weight="700">皇居</text>
+
+            <ellipse cx="288" cy="84" rx="24" ry="16" fill="#c3dca8" stroke="#96b877" stroke-width="1.2" />
+
+            <!-- Yamanote Line -->
+            <path d="M 102 162 C 98 106, 146 48, 214 46 C 276 44, 304 72, 298 128 C 292 186, 274 240, 224 270 C 166 296, 108 264, 102 212 Z" fill="none" stroke="#7da35d" stroke-width="2.2" stroke-dasharray="5 3" opacity="0.7" />
+
+            <!-- Non-equidistant Mt. Fuji Inset Box (Top Left / Southwest Direction) -->
+            <g class="map-pin cursor-pointer" data-step="2" transform="translate(12, 12)">
+              <rect x="0" y="0" width="134" height="72" rx="12" fill="#fffaf0" stroke="#2c6e49" stroke-width="1.8" filter="url(#d4-softShadow)" />
+              <!-- Mini Fuji Illustration -->
+              <path d="M 18 50 L 38 22 L 58 50 Z" fill="#4b6b8a" />
+              <path d="M 32 30 L 38 22 L 44 30 L 40 28 L 38 31 L 35 28 Z" fill="#ffffff" />
+              <text x="86" y="24" text-anchor="middle" font-size="12" font-weight="700" fill="#2c6e49">② 富士山</text>
+              <text x="86" y="40" text-anchor="middle" font-size="12" fill="#5c4730">河口湖・忍野八海</text>
+              <text x="67" y="61" text-anchor="middle" font-size="12" fill="#7a6650">往西南約 100–141km</text>
+            </g>
+
+            <!-- Route 1: Ueno -> Shinjuku / Tokyo Meeting Point -->
+            <path id="d4-path-1" d="M 274 92 Q 210 112, 128 162" fill="none" stroke="#2c6e49" stroke-width="2.8" class="route-dash" marker-end="url(#d4-arrowGreen)" />
+            <g transform="translate(200, 108)" filter="url(#d4-softShadow)">
+              <rect x="-46" y="-11" width="92" height="22" rx="11" fill="#fffaf0" stroke="#2c6e49" stroke-width="1.2" />
+              <text x="0" y="4" text-anchor="middle" font-size="12" font-weight="700" fill="#2c6e49">集合 10–25分</text>
+            </g>
+
+            <!-- Route 2: Meeting Point <-> Mt. Fuji (Bus 2–2.5h) -->
+            <path id="d4-path-2" d="M 108 156 Q 82 124, 78 88" fill="none" stroke="#1d6fa5" stroke-width="3" class="route-dash" marker-end="url(#d4-arrowGreen)" />
+            <g transform="translate(68, 122)" filter="url(#d4-softShadow)">
+              <rect x="-54" y="-11" width="108" height="22" rx="11" fill="#fffaf0" stroke="#1d6fa5" stroke-width="1.2" />
+              <text x="0" y="4" text-anchor="middle" font-size="12" font-weight="700" fill="#1b5e8a">專車 2–2.5小時</text>
+            </g>
+
+            <!-- Route 3: Return to Ueno & Crab Dinner Options -->
+            <path id="d4-path-3" d="M 134 176 Q 212 162, 276 102" fill="none" stroke="#c84b31" stroke-width="2.8" class="route-dash" marker-end="url(#d4-arrowRed)" />
+            <g transform="translate(208, 144)" filter="url(#d4-softShadow)">
+              <rect x="-46" y="-11" width="92" height="22" rx="11" fill="#fffaf0" stroke="#c84b31" stroke-width="1.2" />
+              <text x="0" y="4" text-anchor="middle" font-size="12" font-weight="700" fill="#b83b2b">回上野 20分</text>
+            </g>
+
+            <!-- Pins -->
+            <!-- Ueno Hotel & Crab Option A/B -->
+            <g class="map-pin cursor-pointer" data-step="4" transform="translate(288, 88)">
+              <circle cx="0" cy="0" r="16" fill="#c84b31" stroke="#fffaf0" stroke-width="2.5" filter="url(#d4-softShadow)" />
+              <text x="0" y="4" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">3・4</text>
+              <text x="0" y="-21" text-anchor="middle" font-size="12" font-weight="700" fill="#b83b2b">上野／松葉蟹 🦀</text>
+            </g>
+
+            <!-- Shinjuku / Tokyo Station Meeting Point -->
+            <g class="map-pin cursor-pointer" data-step="1" transform="translate(116, 168)">
+              <circle cx="0" cy="0" r="14" fill="#2c6e49" stroke="#fffaf0" stroke-width="2.5" filter="url(#d4-softShadow)" />
+              <text x="0" y="4" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">1</text>
+              <text x="-4" y="28" text-anchor="middle" font-size="12" font-weight="700" fill="#2c6e49">新宿集合點</text>
+            </g>
+
+            <!-- Optional Crab C (Ginza) & D (Shibuya) -->
+            <g class="map-pin cursor-pointer" data-step="4" transform="translate(268, 212)">
+              <circle cx="0" cy="0" r="10" fill="#fffaf0" stroke="#c84b31" stroke-width="2" />
+              <text x="14" y="4" font-size="12" fill="#9a4a00">銀座(方案C)</text>
+            </g>
+            <g class="map-pin cursor-pointer" data-step="4" transform="translate(116, 250)">
+              <circle cx="0" cy="0" r="10" fill="#fffaf0" stroke="#c84b31" stroke-width="2" />
+              <text x="0" y="22" text-anchor="middle" font-size="12" fill="#9a4a00">澀谷(方案D)</text>
+            </g>
+            <g transform="translate(270, 178)">
+              <circle cx="0" cy="0" r="3.5" fill="#8c7862" />
+              <text x="10" y="4" font-size="12" fill="#73604c">東京站</text>
+            </g>
+
+            <!-- Legend -->
+            <g transform="translate(14, 320)">
+              <rect x="0" y="-14" width="166" height="24" rx="8" fill="#fffaf0" fill-opacity="0.92" stroke="#dfd0b4" />
+              <text x="10" y="2" font-size="12" fill="#5c4730">東京都心詳細圖（富士山示意）</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Timeline Cards -->
+      <div class="px-3.5 pb-4 space-y-2.5">
+        <div class="stop-card rounded-2xl bg-[#fffdf8] border border-[#e5d8c1] p-3 cursor-pointer" data-step="1">
+          <div class="flex items-start gap-2.5">
+            <span class="shrink-0 w-6 h-6 rounded-full bg-[#2c6e49] text-white text-xs font-bold flex items-center justify-center mt-0.5">1</span>
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center justify-between gap-1">
+                <h2 class="text-sm font-bold">上野飯店 → 富士山一日遊集合點</h2>
+                <span class="text-xs font-semibold text-[#2c6e49] bg-[#e6f4ea] px-2 py-0.5 rounded-full">07:00 - 07:30</span>
+              </div>
+              <p class="text-xs text-[#6d5943] mt-1">🚇 <span class="font-semibold">交通：</span>依預訂集合點（多為新宿或東京站，約 10–25 分鐘），請提前 15 分鐘報到。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="stop-card rounded-2xl bg-[#fffdf8] border border-[#e5d8c1] p-3 cursor-pointer" data-step="2">
+          <div class="flex items-start gap-2.5">
+            <span class="shrink-0 w-6 h-6 rounded-full bg-[#1d6fa5] text-white text-xs font-bold flex items-center justify-center mt-0.5">2</span>
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center justify-between gap-1">
+                <h2 class="text-sm font-bold">富士山一日遊（河口湖／忍野八海／淺間公園）</h2>
+                <span class="text-xs font-semibold text-[#1b5e8a] bg-[#e6f2fa] px-2 py-0.5 rounded-full">07:30 - 18:30</span>
+              </div>
+              <p class="text-xs text-[#6d5943] mt-1">🚌 <span class="font-semibold">交通：</span>一日遊專車巴士（單程約 2–2.5 小時｜往西南 100–141 km）</p>
+              <p class="text-xs text-[#7d6852] mt-0.5">🧥 12 月富士山能見度最高但氣溫約 0°C 上下，務必防風保暖！</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="stop-card rounded-2xl bg-[#fffdf8] border border-[#e5d8c1] p-3 cursor-pointer" data-step="3">
+          <div class="flex items-start gap-2.5">
+            <span class="shrink-0 w-6 h-6 rounded-full bg-[#2c6e49] text-white text-xs font-bold flex items-center justify-center mt-0.5">3</span>
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center justify-between gap-1">
+                <h2 class="text-sm font-bold">返回上野飯店稍作休息</h2>
+                <span class="text-xs font-semibold text-[#2c6e49] bg-[#e6f4ea] px-2 py-0.5 rounded-full">18:30 - 19:15</span>
+              </div>
+              <p class="text-xs text-[#6d5943] mt-1">🚇 <span class="font-semibold">交通：</span>解散點回上野約 15–25 分鐘（選方案 D 可解散直奔澀谷）。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="stop-card rounded-2xl bg-[#fffdf8] border border-[#e5d8c1] p-3 cursor-pointer" data-step="4">
+          <div class="flex items-start gap-2.5">
+            <span class="shrink-0 w-6 h-6 rounded-full bg-[#c84b31] text-white text-xs font-bold flex items-center justify-center mt-0.5">4</span>
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center justify-between gap-1">
+                <h2 class="text-sm font-bold">晚餐：松葉蟹腳大餐（預設方案 A）</h2>
+                <span class="text-xs font-semibold text-[#b83b2b] bg-[#fdece8] px-2 py-0.5 rounded-full">19:30 - 21:30</span>
+              </div>
+              <p class="text-xs text-[#6d5943] mt-1">🦀 <span class="font-semibold">首選 A：</span>ごっつお 上野廣小路店（步行 5 分鐘｜120 分鐘松葉蟹吃到飽＋蟹鍋）</p>
+              <p class="text-xs text-[#7d6852] mt-0.5">📋 備選：B 螃蟹道樂上野店（步行 5 分）／C しゃぶ葉銀座 2 店（地鐵 15 分）／D 玉手箱澀谷店。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="stop-card rounded-2xl bg-[#fffdf8] border border-[#e5d8c1] p-3 cursor-pointer" data-step="4">
+          <div class="flex items-start gap-2.5">
+            <span class="shrink-0 w-6 h-6 rounded-full bg-[#c84b31] text-white text-xs font-bold flex items-center justify-center mt-0.5">5</span>
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center justify-between gap-1">
+                <h2 class="text-sm font-bold">返回上野飯店休息</h2>
+                <span class="text-xs font-semibold text-[#b83b2b] bg-[#fdece8] px-2 py-0.5 rounded-full">21:35 - 21:50</span>
+              </div>
+              <p class="text-xs text-[#6d5943] mt-1">🚶 方案 A／B 吃完散步 5 分鐘回房，保留體力迎接 D5 東區美食之旅！</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-[#efe4ce] border-t border-[#e2d3b8] px-4 py-2.5 flex items-center justify-between text-xs text-[#6d5943]">
+        <span>住宿基地：上野飯店</span>
+        <span>松葉蟹旺季務必提前訂位</span>
+      </div>
+    </div></section><section id="day-panel-5" class="day-panel hidden"><div class="paper-texture rounded-3xl border-2 border-[#e2d3b8] shadow-xl overflow-hidden text-[#3b2f24]">
+      <!-- Header -->
+      <div class="bg-gradient-to-r from-[#831843] via-[#9d174d] to-[#be185d] text-[#fffaf0] px-5 py-4 relative overflow-hidden">
+        <div class="absolute -right-4 -top-4 w-24 h-24 rounded-full bg-white/10"></div>
+        <div class="absolute right-7 bottom-1.5 text-2xl opacity-85">⛩️</div>
+        <div class="flex items-center gap-2 text-xs font-medium tracking-wider opacity-90">
+          <span class="bg-[#fffaf0]/20 px-2 py-0.5 rounded-full">DAY 5</span>
+          <span>2026 / 12 / 14（一）</span>
+        </div>
+        <h1 class="text-lg font-bold mt-1 leading-snug tracking-wide">
+          築地 → 淺草 → 晴空塔敘敘苑 → 小網神社 → 銀座
+        </h1>
+        <p class="text-xs text-[#fce7f3] mt-0.5">
+          週一東區順路一條龍・30F 高空燒肉・百年關東煮晚餐
+        </p>
+      </div>
+
+      <!-- Detailed Central-East Tokyo & Sumida River Map -->
+      <div class="relative px-3 pt-3 pb-2">
+        <div class="rounded-2xl border border-[#dfd0b4] bg-[#f4ebd9] overflow-hidden shadow-inner">
+          <svg id="d5-tokyoMap" viewBox="0 0 400 360" class="w-full h-auto block select-none" role="img" aria-label="東京東區 Day 5 行程插畫地圖">
+            <defs>
+              <linearGradient id="d5-bayGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#c4e1ed" />
+                <stop offset="100%" stop-color="#add2e3" />
+              </linearGradient>
+              <filter id="d5-softShadow" x="-10%" y="-10%" width="120%" height="120%">
+                <feDropShadow dx="0" dy="1.5" stdDeviation="1.5" flood-color="#5c4730" flood-opacity="0.18" />
+              </filter>
+              <marker id="d5-arrowPink" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#be185d" />
+              </marker>
+              <marker id="d5-arrowTeal" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#2d7a78" />
+              </marker>
+              <marker id="d5-arrowGold" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#b87a14" />
+              </marker>
+            </defs>
+
+            <rect width="400" height="360" fill="#efe4ce" />
+
+            <!-- Grid -->
+            <g stroke="#e3d5ba" stroke-width="0.8" opacity="0.7">
+              <line x1="0" y1="72" x2="400" y2="72" />
+              <line x1="0" y1="144" x2="400" y2="144" />
+              <line x1="0" y1="216" x2="400" y2="216" />
+              <line x1="0" y1="288" x2="400" y2="288" />
+              <line x1="80" y1="0" x2="80" y2="360" />
+              <line x1="160" y1="0" x2="160" y2="360" />
+              <line x1="240" y1="0" x2="240" y2="360" />
+              <line x1="320" y1="0" x2="320" y2="360" />
+            </g>
+
+            <!-- Tokyo Bay -->
+            <path d="M 160 360 C 195 318, 250 294, 325 292 C 360 290, 382 296, 400 308 L 400 360 Z" fill="url(#d5-bayGrad)" stroke="#9fc4d6" stroke-width="1.5" />
+            <text x="295" y="336" text-anchor="middle" font-size="12" fill="#4f7c91" font-weight="600">東京灣</text>
+
+            <!-- Sumida River (prominent through Asakusa / Skytree / Tsukiji) -->
+            <path d="M 278 0 C 272 68, 260 125, 246 185 C 232 242, 214 286, 198 320" fill="none" stroke="#b5d8e8" stroke-width="11" stroke-linecap="round" />
+            <text x="240" y="182" text-anchor="middle" font-size="12" fill="#48788f" transform="rotate(-76 240 182)">隅田川</text>
+
+            <!-- Imperial Palace (left side) -->
+            <path d="M 44 188 C 58 176, 84 176, 92 190 C 100 204, 90 224, 70 226 C 50 228, 36 208, 44 188 Z" fill="#c7deb0" stroke="#8fb3d4" stroke-width="3" />
+            <text x="68" y="206" text-anchor="middle" font-size="12" fill="#4d6b38" font-weight="700">皇居</text>
+
+            <!-- Ueno Park -->
+            <ellipse cx="144" cy="84" rx="24" ry="16" fill="#c3dca8" stroke="#96b877" stroke-width="1.2" />
+
+            <!-- Context Landmarks -->
+            <g fill="#73604c" font-size="12">
+              <circle cx="118" cy="202" r="3" fill="#8c7862" />
+              <text x="118" y="218" text-anchor="middle">東京站</text>
+              <circle cx="152" cy="142" r="3" fill="#8c7862" />
+              <text x="152" y="158" text-anchor="middle">秋葉原</text>
+            </g>
+
+            <!-- Route 1: Ueno -> Tsukiji (Hibiya Line 20m) -->
+            <path id="d5-path-1" d="M 136 98 Q 108 188, 174 268" fill="none" stroke="#1d6fa5" stroke-width="3" class="route-dash" marker-end="url(#d5-arrowTeal)" />
+            <g transform="translate(86, 174)" filter="url(#d5-softShadow)">
+              <rect x="-44" y="-11" width="88" height="22" rx="11" fill="#fffaf0" stroke="#1d6fa5" stroke-width="1.2" />
+              <text x="0" y="4" text-anchor="middle" font-size="12" font-weight="700" fill="#1b5e8a">日比谷線 20分</text>
+            </g>
+
+            <!-- Route 2: Tsukiji -> Asakusa (Asakusa Line 25-29m) -->
+            <path id="d5-path-2" d="M 190 264 Q 218 175, 250 86" fill="none" stroke="#be185d" stroke-width="3" class="route-dash" marker-end="url(#d5-arrowPink)" />
+            <g transform="translate(216, 134)" filter="url(#d5-softShadow)">
+              <rect x="-44" y="-11" width="88" height="22" rx="11" fill="#fffaf0" stroke="#be185d" stroke-width="1.2" />
+              <text x="0" y="4" text-anchor="middle" font-size="12" font-weight="700" fill="#9d174d">淺草線 25分</text>
+            </g>
+
+            <!-- Route 3: Asakusa -> Sumida River Walk -> Skytree (Walk 20m) -->
+            <path id="d5-path-3" d="M 264 76 L 332 96" fill="none" stroke="#2d7a78" stroke-width="3" class="route-dash" marker-end="url(#d5-arrowTeal)" />
+            <g transform="translate(306, 62)" filter="url(#d5-softShadow)">
+              <rect x="-40" y="-11" width="80" height="22" rx="11" fill="#fffaf0" stroke="#2d7a78" stroke-width="1.2" />
+              <text x="0" y="4" text-anchor="middle" font-size="12" font-weight="700" fill="#23615f">水岸步行20分</text>
+            </g>
+
+            <!-- Route 4: Skytree -> Koami Shrine / Ningyocho (Asakusa Line 10-16m) -->
+            <path id="d5-path-4" d="M 326 110 Q 268 172, 188 202" fill="none" stroke="#be185d" stroke-width="3" class="route-dash" marker-end="url(#d5-arrowPink)" />
+            <g transform="translate(288, 174)" filter="url(#d5-softShadow)">
+              <rect x="-44" y="-11" width="88" height="22" rx="11" fill="#fffaf0" stroke="#be185d" stroke-width="1.2" />
+              <text x="0" y="4" text-anchor="middle" font-size="12" font-weight="700" fill="#9d174d">淺草線 10分</text>
+            </g>
+
+            <!-- Route 5: Koami Shrine -> Ginza (14m) & Oden -> Ueno -->
+            <path id="d5-path-5" d="M 168 214 L 144 252" fill="none" stroke="#b87a14" stroke-width="2.8" class="route-dash" marker-end="url(#d5-arrowGold)" />
+            <path id="d5-path-6" d="M 148 242 Q 190 148, 224 56 Q 180 62, 156 80" fill="none" stroke="#b87a14" stroke-width="2.6" class="route-dash" marker-end="url(#d5-arrowGold)" />
+
+            <!-- Pins -->
+            <g class="map-pin cursor-pointer" data-step="1" transform="translate(144, 84)">
+              <circle cx="0" cy="0" r="14" fill="#3b2f24" stroke="#fffaf0" stroke-width="2.5" filter="url(#d5-softShadow)" />
+              <text x="0" y="4" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">起終</text>
+              <text x="-4" y="-19" text-anchor="middle" font-size="12" font-weight="700" fill="#3b2f24">上野飯店</text>
+            </g>
+
+            <g class="map-pin cursor-pointer" data-step="2" transform="translate(182, 276)">
+              <circle cx="0" cy="0" r="15" fill="#1d6fa5" stroke="#fffaf0" stroke-width="2.5" filter="url(#d5-softShadow)" />
+              <text x="0" y="4" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">2</text>
+              <text x="4" y="28" text-anchor="middle" font-size="12" font-weight="700" fill="#1b5e8a">築地場外市場 🍣</text>
+            </g>
+
+            <g class="map-pin cursor-pointer" data-step="3" transform="translate(254, 74)">
+              <circle cx="0" cy="0" r="15" fill="#be185d" stroke="#fffaf0" stroke-width="2.5" filter="url(#d5-softShadow)" />
+              <text x="0" y="4" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">3</text>
+              <text x="-2" y="-19" text-anchor="middle" font-size="12" font-weight="700" fill="#9d174d">淺草寺・雷門 🏮</text>
+            </g>
+
+            <g class="map-pin cursor-pointer" data-step="4" transform="translate(342, 100)">
+              <circle cx="0" cy="0" r="15" fill="#2d7a78" stroke="#fffaf0" stroke-width="2.5" filter="url(#d5-softShadow)" />
+              <text x="0" y="4" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">4</text>
+              <text x="0" y="28" text-anchor="middle" font-size="12" font-weight="700" fill="#23615f">晴空塔敘敘苑 🥩</text>
+            </g>
+
+            <g class="map-pin cursor-pointer" data-step="5" transform="translate(176, 204)">
+              <circle cx="0" cy="0" r="15" fill="#be185d" stroke="#fffaf0" stroke-width="2.5" filter="url(#d5-softShadow)" />
+              <text x="0" y="4" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">5</text>
+              <text x="20" y="-19" text-anchor="middle" font-size="12" font-weight="700" fill="#9d174d">小網神社 💰</text>
+            </g>
+
+            <g class="map-pin cursor-pointer" data-step="6" transform="translate(134, 260)">
+              <circle cx="0" cy="0" r="15" fill="#b87a14" stroke="#fffaf0" stroke-width="2.5" filter="url(#d5-softShadow)" />
+              <text x="0" y="4" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">6</text>
+              <text x="-28" y="-16" text-anchor="middle" font-size="12" font-weight="700" fill="#9a640a">銀座商圈 🛍️</text>
+            </g>
+
+            <g class="map-pin cursor-pointer" data-step="7" transform="translate(228, 44)">
+              <circle cx="0" cy="0" r="12" fill="#fffaf0" stroke="#b87a14" stroke-width="2.2" />
+              <text x="0" y="4" text-anchor="middle" font-size="12" font-weight="700" fill="#9a640a">7</text>
+              <text x="-2" y="-16" text-anchor="middle" font-size="12" font-weight="700" fill="#9a640a">淺草大多福 🍢</text>
+            </g>
+
+            <!-- Compass -->
+            <g transform="translate(26, 26)">
+              <circle cx="0" cy="0" r="14" fill="#fffaf0" fill-opacity="0.9" stroke="#cbb896" />
+              <text x="0" y="-2" text-anchor="middle" font-size="12" font-weight="700" fill="#9d174d">N</text>
+              <text x="0" y="10" text-anchor="middle" font-size="12" fill="#7a6650">↑</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Timeline Cards -->
+      <div class="px-3.5 pb-4 space-y-2.5">
+        <div class="stop-card rounded-2xl bg-[#fffdf8] border border-[#e5d8c1] p-3 cursor-pointer" data-step="2">
+          <div class="flex items-start gap-2.5">
+            <span class="shrink-0 w-6 h-6 rounded-full bg-[#1d6fa5] text-white text-xs font-bold flex items-center justify-center mt-0.5">1</span>
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center justify-between gap-1">
+                <h2 class="text-sm font-bold">上野 → 築地場外市場（早餐）</h2>
+                <span class="text-xs font-semibold text-[#1b5e8a] bg-[#e6f2fa] px-2 py-0.5 rounded-full">07:40 - 09:15</span>
+              </div>
+              <p class="text-xs text-[#6d5943] mt-1">🚇 <span class="font-semibold">交通：</span>日比谷線直達「築地站」（含步行約 20 分鐘）｜建議淺嚐玉子燒、帆立貝，留胃吃中午燒肉！</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="stop-card rounded-2xl bg-[#fffdf8] border border-[#e5d8c1] p-3 cursor-pointer" data-step="3">
+          <div class="flex items-start gap-2.5">
+            <span class="shrink-0 w-6 h-6 rounded-full bg-[#be185d] text-white text-xs font-bold flex items-center justify-center mt-0.5">2</span>
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center justify-between gap-1">
+                <h2 class="text-sm font-bold">淺草寺、雷門、仲見世通散步</h2>
+                <span class="text-xs font-semibold text-[#9d174d] bg-[#fce7f3] px-2 py-0.5 rounded-full">09:20 - 11:00</span>
+              </div>
+              <p class="text-xs text-[#6d5943] mt-1">🚇 <span class="font-semibold">交通：</span>步行至「東銀座站」搭都營淺草線直達「淺草站」（約 25–29 分鐘）。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="stop-card rounded-2xl bg-[#fffdf8] border border-[#e5d8c1] p-3 cursor-pointer" data-step="4">
+          <div class="flex items-start gap-2.5">
+            <span class="shrink-0 w-6 h-6 rounded-full bg-[#2d7a78] text-white text-xs font-bold flex items-center justify-center mt-0.5">3</span>
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center justify-between gap-1">
+                <h2 class="text-sm font-bold">隅田川步道橋 → 午餐：敘敘苑晴空塔 30F</h2>
+                <span class="text-xs font-semibold text-[#23615f] bg-[#e6f4f3] px-2 py-0.5 rounded-full">11:00 - 14:15</span>
+              </div>
+              <p class="text-xs text-[#6d5943] mt-1">🚶 <span class="font-semibold">交通：</span>沿東京水岸街道步行約 20 分鐘（1.5 km）至晴空塔，12:30 享用【已預約】商業午餐！</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="stop-card rounded-2xl bg-[#fffdf8] border border-[#e5d8c1] p-3 cursor-pointer" data-step="5">
+          <div class="flex items-start gap-2.5">
+            <span class="shrink-0 w-6 h-6 rounded-full bg-[#be185d] text-white text-xs font-bold flex items-center justify-center mt-0.5">4</span>
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center justify-between gap-1">
+                <h2 class="text-sm font-bold">小網神社參拜＆洗錢求財</h2>
+                <span class="text-xs font-semibold text-[#9d174d] bg-[#fce7f3] px-2 py-0.5 rounded-full">14:20 - 15:30</span>
+              </div>
+              <p class="text-xs text-[#6d5943] mt-1">🚇 <span class="font-semibold">交通：</span>押上搭都營淺草線直達「人形町站」（車程約 10 分鐘，含步行 16 分）｜御守授與所至 17:00。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="stop-card rounded-2xl bg-[#fffdf8] border border-[#e5d8c1] p-3 cursor-pointer" data-step="6">
+          <div class="flex items-start gap-2.5">
+            <span class="shrink-0 w-6 h-6 rounded-full bg-[#b87a14] text-white text-xs font-bold flex items-center justify-center mt-0.5">5</span>
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center justify-between gap-1">
+                <h2 class="text-sm font-bold">銀座商圈逛街＆下午茶</h2>
+                <span class="text-xs font-semibold text-[#9a640a] bg-[#fef3e2] px-2 py-0.5 rounded-full">15:35 - 19:00</span>
+              </div>
+              <p class="text-xs text-[#6d5943] mt-1">🛍️ <span class="font-semibold">交通：</span>人形町搭淺草線／日比谷線直達銀座（含步行約 14 分鐘），傍晚欣賞聖誕櫥窗點燈。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="stop-card rounded-2xl bg-[#fffdf8] border border-[#e5d8c1] p-3 cursor-pointer" data-step="7">
+          <div class="flex items-start gap-2.5">
+            <span class="shrink-0 w-6 h-6 rounded-full bg-[#b87a14] text-white text-xs font-bold flex items-center justify-center mt-0.5">6</span>
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center justify-between gap-1">
+                <h2 class="text-sm font-bold">晚餐：百年關東煮（方案 A～C）→ 回上野</h2>
+                <span class="text-xs font-semibold text-[#9a640a] bg-[#fef3e2] px-2 py-0.5 rounded-full">19:30 - 21:20</span>
+              </div>
+              <p class="text-xs text-[#6d5943] mt-1">🍢 <span class="font-semibold">首選 A：</span>淺草大多福（銀座線回上野放東西＋計程車 8 分鐘）</p>
+              <p class="text-xs text-[#7d6852] mt-0.5">📋 備選：B 銀座 やす幸（步行 5 分）／C 日本橋 お多幸本店（銀座線 6 分），吃完回上野整理戰利品。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-[#efe4ce] border-t border-[#e2d3b8] px-4 py-2.5 flex items-center justify-between text-xs text-[#6d5943]">
+        <span>住宿基地：上野飯店</span>
+        <span>敘敘苑已預約完成</span>
+      </div>
+    </div></section><section id="day-panel-6" class="day-panel hidden"><div class="paper-texture rounded-3xl border-2 border-[#e2d3b8] shadow-xl overflow-hidden text-[#3b2f24]">
+      <!-- Header -->
+      <div class="bg-gradient-to-r from-[#3730a3] via-[#4f46e5] to-[#6366f1] text-[#fffaf0] px-5 py-4 relative overflow-hidden">
+        <div class="absolute -right-4 -top-4 w-24 h-24 rounded-full bg-white/10"></div>
+        <div class="absolute right-7 bottom-1.5 text-2xl opacity-85">✈️</div>
+        <div class="flex items-center gap-2 text-xs font-medium tracking-wider opacity-90">
+          <span class="bg-[#fffaf0]/20 px-2 py-0.5 rounded-full">DAY 6</span>
+          <span>2026 / 12 / 15（二）</span>
+        </div>
+        <h1 class="text-lg font-bold mt-1 leading-snug tracking-wide">
+          上野阿美橫丁採買 → Skyliner → 成田返台
+        </h1>
+        <p class="text-xs text-[#e0e7ff] mt-0.5">
+          飯店 500m 主場採買・裝箱輕鬆搭車・滿載回憶回家
+        </p>
+      </div>
+
+      <!-- Detailed Ueno / Okachimachi Walking Map + Non-equidistant Narita Inset -->
+      <div class="relative px-3 pt-3 pb-2">
+        <div class="rounded-2xl border border-[#dfd0b4] bg-[#f4ebd9] overflow-hidden shadow-inner">
+          <svg id="d6-tokyoMap" viewBox="0 0 400 340" class="w-full h-auto block select-none" role="img" aria-label="上野御徒町與成田機場 Day 6 行程插畫地圖">
+            <defs>
+              <filter id="d6-softShadow" x="-10%" y="-10%" width="120%" height="120%">
+                <feDropShadow dx="0" dy="1.5" stdDeviation="1.5" flood-color="#5c4730" flood-opacity="0.18" />
+              </filter>
+              <marker id="d6-arrowIndigo" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#4f46e5" />
+              </marker>
+              <marker id="d6-arrowTeal" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#2d7a78" />
+              </marker>
+            </defs>
+
+            <rect width="400" height="340" fill="#efe4ce" />
+
+            <!-- Ueno / Okachimachi Street Grid -->
+            <g stroke="#e0d1b5" stroke-width="1.2">
+              <line x1="0" y1="120" x2="400" y2="120" />
+              <line x1="0" y1="200" x2="400" y2="200" />
+              <line x1="0" y1="275" x2="400" y2="275" />
+              <line x1="110" y1="0" x2="110" y2="340" />
+              <line x1="190" y1="0" x2="190" y2="340" />
+              <line x1="270" y1="0" x2="270" y2="340" />
+            </g>
+
+            <!-- Ueno Park & Shinobazu Pond (Top Left) -->
+            <path d="M 0 0 L 145 0 C 148 55, 138 110, 105 130 C 65 152, 22 146, 0 132 Z" fill="#c3dca8" stroke="#96b877" stroke-width="1.5" />
+            <ellipse cx="64" cy="96" rx="34" ry="20" fill="#9fcde0" stroke="#7fb3c9" stroke-width="1" />
+            <text x="64" y="100" text-anchor="middle" font-size="12" fill="#3a667a" font-weight="600">不忍池</text>
+            <text x="64" y="42" text-anchor="middle" font-size="12" fill="#4d6b38" font-weight="700">上野恩賜公園</text>
+
+            <!-- JR Yamanote Line Tracks (Vertical North-South) -->
+            <line x1="176" y1="0" x2="176" y2="340" stroke="#7da35d" stroke-width="4" stroke-dasharray="6 4" />
+            <text x="164" y="32" text-anchor="end" font-size="12" fill="#5c7d41" font-weight="600">JR 山手線</text>
+
+            <!-- Stations -->
+            <rect x="168" y="64" width="44" height="22" rx="4" fill="#fffaf0" stroke="#7da35d" stroke-width="1.5" />
+            <text x="190" y="79" text-anchor="middle" font-size="12" font-weight="700" fill="#4d6b38">JR上野</text>
+
+            <rect x="156" y="256" width="52" height="22" rx="4" fill="#fffaf0" stroke="#7da35d" stroke-width="1.5" />
+            <text x="182" y="271" text-anchor="middle" font-size="12" font-weight="700" fill="#4d6b38">御徒町站</text>
+
+            <!-- Ameyoko Shopping Street Strip -->
+            <path d="M 188 100 L 184 248" fill="none" stroke="#f59e0b" stroke-width="10" stroke-linecap="round" opacity="0.32" />
+            <text x="202" y="176" font-size="12" fill="#9a5005" font-weight="700">阿美橫丁商店街</text>
+
+            <!-- Non-equidistant Narita Airport Inset Box (Top Right) -->
+            <g class="map-pin cursor-pointer" data-step="4" transform="translate(274, 14)">
+              <rect x="0" y="0" width="114" height="52" rx="10" fill="#fffaf0" stroke="#4f46e5" stroke-width="1.8" filter="url(#d6-softShadow)" />
+              <text x="57" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="#3730a3">④ 成田機場 ✈️</text>
+              <text x="57" y="39" text-anchor="middle" font-size="12" fill="#6d5943">往東約 60km</text>
+            </g>
+
+            <!-- Route 1: Hotel <-> Shopping Area (500m walking loop) -->
+            <path id="d6-path-1" d="M 118 164 Q 150 182, 174 176" fill="none" stroke="#2d7a78" stroke-width="2.8" class="route-dash" marker-end="url(#d6-arrowTeal)" />
+            <path id="d6-path-2" d="M 184 184 Q 214 218, 224 238" fill="none" stroke="#2d7a78" stroke-width="2.5" class="route-dash" />
+            <path id="d6-path-3" d="M 114 150 Q 112 126, 126 112" fill="none" stroke="#4f46e5" stroke-width="2.8" class="route-dash" marker-end="url(#d6-arrowIndigo)" />
+
+            <!-- Route 2: Keisei Ueno -> Narita Airport (Skyliner 41-45m) -->
+            <path id="d6-path-4" d="M 142 104 Q 214 88, 270 48" fill="none" stroke="#4f46e5" stroke-width="3.2" class="route-dash" marker-end="url(#d6-arrowIndigo)" />
+            <g transform="translate(226, 102)" filter="url(#d6-softShadow)">
+              <rect x="-50" y="-12" width="100" height="22" rx="11" fill="#fffaf0" stroke="#4f46e5" stroke-width="1.2" />
+              <text x="0" y="4" text-anchor="middle" font-size="12" font-weight="700" fill="#3730a3">Skyliner 45分</text>
+            </g>
+
+            <!-- Pins -->
+            <!-- Hotel -->
+            <g class="map-pin cursor-pointer" data-step="1" transform="translate(106, 160)">
+              <circle cx="0" cy="0" r="15" fill="#2d7a78" stroke="#fffaf0" stroke-width="2.5" filter="url(#d6-softShadow)" />
+              <text x="0" y="4" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">1・3</text>
+              <text x="-8" y="29" text-anchor="middle" font-size="12" font-weight="700" fill="#23615f">上野飯店</text>
+            </g>
+
+            <!-- Shopping Spots -->
+            <g class="map-pin cursor-pointer" data-step="2" transform="translate(182, 178)">
+              <circle cx="0" cy="0" r="14" fill="#d97706" stroke="#fffaf0" stroke-width="2.5" filter="url(#d6-softShadow)" />
+              <text x="0" y="4" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">2</text>
+            </g>
+
+            <g class="map-pin cursor-pointer" data-step="2" transform="translate(256, 224)">
+              <rect x="-40" y="-12" width="80" height="24" rx="8" fill="#fffaf0" stroke="#d97706" stroke-width="1.5" filter="url(#d6-softShadow)" />
+              <text x="0" y="4" text-anchor="middle" font-size="12" font-weight="700" fill="#9a5005">多慶屋・藥妝</text>
+            </g>
+
+            <g class="map-pin cursor-pointer" data-step="2" transform="translate(264, 272)">
+              <rect x="-56" y="-12" width="112" height="24" rx="8" fill="#fffaf0" stroke="#d97706" stroke-width="1.5" filter="url(#d6-softShadow)" />
+              <text x="0" y="4" text-anchor="middle" font-size="12" font-weight="700" fill="#9a5005">mont-bell 御徒町</text>
+            </g>
+
+            <!-- Keisei Ueno Station -->
+            <g class="map-pin cursor-pointer" data-step="3" transform="translate(132, 108)">
+              <circle cx="0" cy="0" r="14" fill="#4f46e5" stroke="#fffaf0" stroke-width="2.5" filter="url(#d6-softShadow)" />
+              <text x="0" y="4" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">3</text>
+              <text x="4" y="-18" text-anchor="middle" font-size="12" font-weight="700" fill="#3730a3">京成上野站</text>
+            </g>
+
+            <!-- Legend -->
+            <g transform="translate(12, 310)">
+              <rect x="0" y="-14" width="176" height="24" rx="8" fill="#fffaf0" fill-opacity="0.92" stroke="#dfd0b4" />
+              <text x="10" y="2" font-size="12" fill="#5c4730">上野 500m 步行圈（機場示意）</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Timeline Cards -->
+      <div class="px-3.5 pb-4 space-y-2.5">
+        <div class="stop-card rounded-2xl bg-[#fffdf8] border border-[#e5d8c1] p-3 cursor-pointer" data-step="1">
+          <div class="flex items-start gap-2.5">
+            <span class="shrink-0 w-6 h-6 rounded-full bg-[#2d7a78] text-white text-xs font-bold flex items-center justify-center mt-0.5">1</span>
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center justify-between gap-1">
+                <h2 class="text-sm font-bold">上野飯店辦理退房＆寄放行李</h2>
+                <span class="text-xs font-semibold text-[#23615f] bg-[#e6f4f3] px-2 py-0.5 rounded-full">09:30 - 10:00</span>
+              </div>
+              <p class="text-xs text-[#6d5943] mt-1">🏨 一般 10:00 前退房，先將大行李箱寄放櫃檯，空手去阿美橫丁採買。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="stop-card rounded-2xl bg-[#fffdf8] border border-[#e5d8c1] p-3 cursor-pointer" data-step="2">
+          <div class="flex items-start gap-2.5">
+            <span class="shrink-0 w-6 h-6 rounded-full bg-[#d97706] text-white text-xs font-bold flex items-center justify-center mt-0.5">2</span>
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center justify-between gap-1">
+                <h2 class="text-sm font-bold">阿美橫丁／多慶屋／OS Drug／mont-bell 最後衝刺</h2>
+                <span class="text-xs font-semibold text-[#9a5005] bg-[#fef3e2] px-2 py-0.5 rounded-full">10:00 - 12:30</span>
+              </div>
+              <p class="text-xs text-[#6d5943] mt-1">🛍️ <span class="font-semibold">交通：</span>飯店周邊步行 3–7 分鐘（約 500 m 內）</p>
+              <p class="text-xs text-[#7d6852] mt-0.5">💊 多慶屋／OS Drug 約 10:00 開門；mont-bell 御徒町店 10:30 開門，順吃早午餐。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="stop-card rounded-2xl bg-[#fffdf8] border border-[#e5d8c1] p-3 cursor-pointer" data-step="3">
+          <div class="flex items-start gap-2.5">
+            <span class="shrink-0 w-6 h-6 rounded-full bg-[#2d7a78] text-white text-xs font-bold flex items-center justify-center mt-0.5">3</span>
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center justify-between gap-1">
+                <h2 class="text-sm font-bold">回飯店領取行李＆打包裝箱</h2>
+                <span class="text-xs font-semibold text-[#23615f] bg-[#e6f4f3] px-2 py-0.5 rounded-full">12:30 - 13:15</span>
+              </div>
+              <p class="text-xs text-[#6d5943] mt-1">🧳 整理完步行至京成上野站約 5 分鐘（約 400 m），確認免稅品包裝與托運限重。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="stop-card rounded-2xl bg-[#fffdf8] border border-[#e5d8c1] p-3 cursor-pointer" data-step="4">
+          <div class="flex items-start gap-2.5">
+            <span class="shrink-0 w-6 h-6 rounded-full bg-[#4f46e5] text-white text-xs font-bold flex items-center justify-center mt-0.5">4</span>
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center justify-between gap-1">
+                <h2 class="text-sm font-bold">京成上野站 → 成田國際機場</h2>
+                <span class="text-xs font-semibold text-[#3730a3] bg-[#e0e7ff] px-2 py-0.5 rounded-full">13:20 - 14:10</span>
+              </div>
+              <p class="text-xs text-[#6d5943] mt-1">🚆 <span class="font-semibold">交通：</span>京成電鐵 Skyliner 直達（約 41–45 分鐘｜往東約 60 km）</p>
+              <p class="text-xs text-[#7d6852] mt-0.5">⏰ 建議起飛前 2.5–3 小時抵達機場（請依實際班機時間推算）。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="stop-card rounded-2xl bg-[#fffdf8] border border-[#e5d8c1] p-3 cursor-pointer" data-step="4">
+          <div class="flex items-start gap-2.5">
+            <span class="shrink-0 w-6 h-6 rounded-full bg-[#4f46e5] text-white text-xs font-bold flex items-center justify-center mt-0.5">5</span>
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center justify-between gap-1">
+                <h2 class="text-sm font-bold">成田機場報到、免稅店補貨＆搭機返台</h2>
+                <span class="text-xs font-semibold text-[#3730a3] bg-[#e0e7ff] px-2 py-0.5 rounded-full">14:10 - 返台</span>
+              </div>
+              <p class="text-xs text-[#6d5943] mt-1">🎁 東京芭娜娜、NY 起司餅乾、白色戀人入關後免稅店可補齊，滿載回憶返台！</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-[#efe4ce] border-t border-[#e2d3b8] px-4 py-2.5 flex items-center justify-between text-xs text-[#6d5943]">
+        <span>Skyliner 回程車票已備妥</span>
+        <span>祝旅途平安順利 ✈️</span>
+      </div>
+    </div></section>
+  </div>
+
+  <script>
+    const tabs = document.querySelectorAll('.day-tab');
+    const panels = document.querySelectorAll('.day-panel');
+    const resetBtn = document.getElementById('resetBtn');
+    const printBtn = document.getElementById('printBtn');
+    let currentDay = 1;
+
+    function switchDay(day) {
+      currentDay = Number(day);
+      panels.forEach((p, i) => p.classList.toggle('hidden', i + 1 !== currentDay));
+      tabs.forEach(t => {
+        const active = Number(t.dataset.day) === currentDay;
+        t.classList.toggle('bg-[#c84b31]', active);
+        t.classList.toggle('text-white', active);
+        t.classList.toggle('border-[#c84b31]', active);
+        t.classList.toggle('shadow-sm', active);
+        t.classList.toggle('bg-[var(--card,#fffaf0)]', !active);
+        t.classList.toggle('text-[var(--foreground,#3b2f24)]', !active);
+        t.classList.toggle('border-[var(--border,#dfd0b4)]', !active);
+      });
+      resetAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function resetAll() {
+      const panel = document.getElementById('day-panel-' + currentDay);
+      if (!panel) return;
+      panel.querySelectorAll('.stop-card').forEach(c => c.classList.remove('active'));
+      panel.querySelectorAll('[id*="path-"]').forEach(p => { p.style.opacity = '1'; });
+    }
+
+    function highlightStep(panel, dayIdx, step) {
+      panel.querySelectorAll('.stop-card').forEach(c => {
+        c.classList.toggle('active', c.dataset.step === String(step));
+      });
+      const paths = panel.querySelectorAll('[id*="path-"]');
+      paths.forEach(p => { p.style.opacity = '0.22'; });
+
+      const show = (suffix) => {
+        const el = panel.querySelector('#d' + dayIdx + '-' + suffix);
+        if (el) el.style.opacity = '1';
+      };
+
+      if (dayIdx === 1) {
+        if (step === '1') show('path-1');
+        else if (step === '2' || step === '3' || step === '4') show('path-2');
+        else if (step === '5') show('path-3');
+      } else if (dayIdx === 2) {
+        if (step === '1') { show('path-1a'); show('path-1b'); }
+        else if (step === '5' || step === '6') show('path-2');
+        else { show('path-1a'); show('path-1b'); }
+      } else if (dayIdx === 3) {
+        if (step === '1' || step === '2') show('path-1');
+        else if (step === '3' || step === '4') show('path-2');
+        else if (step === '6') show('path-3');
+        else if (step === '8') { show('path-4'); show('path-5'); }
+      } else if (dayIdx === 4) {
+        if (step === '1') show('path-1');
+        else if (step === '2') show('path-2');
+        else if (step === '3' || step === '4') show('path-3');
+      } else if (dayIdx === 5) {
+        if (step === '2') show('path-1');
+        else if (step === '3') show('path-2');
+        else if (step === '4') show('path-3');
+        else if (step === '5') show('path-4');
+        else if (step === '6') show('path-5');
+        else if (step === '7') show('path-6');
+      } else if (dayIdx === 6) {
+        if (step === '1' || step === '2') { show('path-1'); show('path-2'); }
+        else if (step === '3') show('path-3');
+        else if (step === '4') show('path-4');
+      }
+    }
+
+    tabs.forEach(t => t.addEventListener('click', () => switchDay(t.dataset.day)));
+    panels.forEach((panel, idx) => {
+      const dayIdx = idx + 1;
+      panel.querySelectorAll('.stop-card, .map-pin').forEach(el => {
+        el.addEventListener('click', () => highlightStep(panel, dayIdx, el.dataset.step));
+      });
+    });
+    resetBtn.addEventListener('click', resetAll);
+    printBtn.addEventListener('click', () => window.print());
+  </script>
+</body>
+</html>
