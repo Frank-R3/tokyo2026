@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>東京 6 天 5 夜旅遊行程地圖｜2026/12/10–12/15</title>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
@@ -29,34 +29,379 @@
       box-shadow: 0 6px 18px rgba(200, 75, 49, 0.18);
       transform: translateY(-1px);
     }
+    #mapViewport {
+      background: #efe4ce;
+      cursor: grab;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+    }
+    #mapViewport:active { cursor: grabbing; }
+    .lod-mid, .lod-near {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+    .zoom-mid .lod-mid { opacity: 1; pointer-events: auto; }
+    .zoom-near .lod-mid, .zoom-near .lod-near { opacity: 1; pointer-events: auto; }
+    .route-line { transition: opacity 0.2s ease; }
+    .pin-group { cursor: pointer; transition: opacity 0.2s ease; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .hidden { display: none !important; }
     @media print {
       .no-print { display: none !important; }
+      #overview-panel { display: none !important; }
       .day-panel { display: block !important; page-break-after: always; margin-bottom: 24px; }
     }
   </style>
 </head>
-<body class="bg-[var(--background,#f8f5ef)] text-[var(--foreground,#3b2f24)] antialiased m-0 p-3 sm:p-6">
-  <div class="max-w-[430px] mx-auto space-y-3">
-    <!-- Sticky Mobile Day Switcher -->
-    <div class="no-print sticky top-2 z-20 bg-[var(--background,#f8f5ef)]/95 backdrop-blur-sm py-1.5 space-y-2">
-      <div class="flex items-center gap-1.5 overflow-x-auto pb-1">
-        <button type="button" data-day="1" class="day-tab shrink-0 px-3 py-1.5 rounded-xl border text-xs font-bold cursor-pointer transition bg-[#c84b31] text-white border-[#c84b31] shadow-sm"><div>D1</div><div class="text-[11px] font-normal opacity-90">12/10(四)</div></button><button type="button" data-day="2" class="day-tab shrink-0 px-3 py-1.5 rounded-xl border text-xs font-bold cursor-pointer transition bg-[var(--card,#fffaf0)] text-[var(--foreground,#3b2f24)] border-[var(--border,#dfd0b4)] hover:opacity-80"><div>D2</div><div class="text-[11px] font-normal opacity-90">12/11(五)</div></button><button type="button" data-day="3" class="day-tab shrink-0 px-3 py-1.5 rounded-xl border text-xs font-bold cursor-pointer transition bg-[var(--card,#fffaf0)] text-[var(--foreground,#3b2f24)] border-[var(--border,#dfd0b4)] hover:opacity-80"><div>D3</div><div class="text-[11px] font-normal opacity-90">12/12(六)</div></button><button type="button" data-day="4" class="day-tab shrink-0 px-3 py-1.5 rounded-xl border text-xs font-bold cursor-pointer transition bg-[var(--card,#fffaf0)] text-[var(--foreground,#3b2f24)] border-[var(--border,#dfd0b4)] hover:opacity-80"><div>D4</div><div class="text-[11px] font-normal opacity-90">12/13(日)</div></button><button type="button" data-day="5" class="day-tab shrink-0 px-3 py-1.5 rounded-xl border text-xs font-bold cursor-pointer transition bg-[var(--card,#fffaf0)] text-[var(--foreground,#3b2f24)] border-[var(--border,#dfd0b4)] hover:opacity-80"><div>D5</div><div class="text-[11px] font-normal opacity-90">12/14(一)</div></button><button type="button" data-day="6" class="day-tab shrink-0 px-3 py-1.5 rounded-xl border text-xs font-bold cursor-pointer transition bg-[var(--card,#fffaf0)] text-[var(--foreground,#3b2f24)] border-[var(--border,#dfd0b4)] hover:opacity-80"><div>D6</div><div class="text-[11px] font-normal opacity-90">12/15(二)</div></button>
+<body class="bg-[var(--background,#f8f5ef)] text-[var(--foreground,#3b2f24)] antialiased m-0 p-0">
+  <!-- Sticky Top Navigation Bar -->
+  <div class="no-print sticky top-0 z-30 bg-[var(--card,#fffaf0)]/95 backdrop-blur-md border-b border-[var(--border,#dfd0b4)] px-3 py-2 shadow-sm">
+    <div class="max-w-3xl mx-auto space-y-2">
+      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+        <button type="button" data-tab="0" class="day-tab shrink-0 px-3 py-1.5 rounded-xl border text-xs font-bold cursor-pointer transition bg-[#c84b31] text-white border-[#c84b31] shadow-sm"><div>總覽</div><div class="text-[11px] font-normal opacity-90">縮放地圖</div></button><button type="button" data-tab="1" class="day-tab shrink-0 px-3 py-1.5 rounded-xl border text-xs font-bold cursor-pointer transition bg-[var(--card,#fffaf0)] text-[var(--foreground,#3b2f24)] border-[var(--border,#dfd0b4)] hover:opacity-80"><div>D1</div><div class="text-[11px] font-normal opacity-90">12/10(四)</div></button><button type="button" data-tab="2" class="day-tab shrink-0 px-3 py-1.5 rounded-xl border text-xs font-bold cursor-pointer transition bg-[var(--card,#fffaf0)] text-[var(--foreground,#3b2f24)] border-[var(--border,#dfd0b4)] hover:opacity-80"><div>D2</div><div class="text-[11px] font-normal opacity-90">12/11(五)</div></button><button type="button" data-tab="3" class="day-tab shrink-0 px-3 py-1.5 rounded-xl border text-xs font-bold cursor-pointer transition bg-[var(--card,#fffaf0)] text-[var(--foreground,#3b2f24)] border-[var(--border,#dfd0b4)] hover:opacity-80"><div>D3</div><div class="text-[11px] font-normal opacity-90">12/12(六)</div></button><button type="button" data-tab="4" class="day-tab shrink-0 px-3 py-1.5 rounded-xl border text-xs font-bold cursor-pointer transition bg-[var(--card,#fffaf0)] text-[var(--foreground,#3b2f24)] border-[var(--border,#dfd0b4)] hover:opacity-80"><div>D4</div><div class="text-[11px] font-normal opacity-90">12/13(日)</div></button><button type="button" data-tab="5" class="day-tab shrink-0 px-3 py-1.5 rounded-xl border text-xs font-bold cursor-pointer transition bg-[var(--card,#fffaf0)] text-[var(--foreground,#3b2f24)] border-[var(--border,#dfd0b4)] hover:opacity-80"><div>D5</div><div class="text-[11px] font-normal opacity-90">12/14(一)</div></button><button type="button" data-tab="6" class="day-tab shrink-0 px-3 py-1.5 rounded-xl border text-xs font-bold cursor-pointer transition bg-[var(--card,#fffaf0)] text-[var(--foreground,#3b2f24)] border-[var(--border,#dfd0b4)] hover:opacity-80"><div>D6</div><div class="text-[11px] font-normal opacity-90">12/15(二)</div></button>
       </div>
-      <div class="flex items-center justify-between text-xs text-[var(--muted-foreground,#6d5943)] px-1">
+      <div id="dayControls" class="hidden max-w-[430px] mx-auto flex items-center justify-between text-xs text-[var(--muted-foreground,#6d5943)] px-0.5">
         <span>📱 點擊地圖圖釘或卡片可高亮路線</span>
         <div class="flex items-center gap-1.5">
-          <button id="resetBtn" type="button" class="px-2.5 py-1 rounded-full border border-[var(--border,#dfd0b4)] bg-[var(--card,#fffaf0)] text-[var(--foreground,#3b2f24)] hover:opacity-80 cursor-pointer">
-            重設路線
-          </button>
-          <button id="printBtn" type="button" class="px-2.5 py-1 rounded-full border border-[var(--border,#dfd0b4)] bg-[var(--card,#fffaf0)] text-[var(--foreground,#3b2f24)] hover:opacity-80 cursor-pointer">
-            匯出 PDF
-          </button>
+          <button id="resetDayBtn" type="button" class="px-2.5 py-1 rounded-full border border-[var(--border,#dfd0b4)] bg-[var(--card,#fffaf0)] text-[var(--foreground,#3b2f24)] hover:opacity-80 cursor-pointer">重設路線</button>
+          <button id="printBtn" type="button" class="px-2.5 py-1 rounded-full border border-[var(--border,#dfd0b4)] bg-[var(--card,#fffaf0)] text-[var(--foreground,#3b2f24)] hover:opacity-80 cursor-pointer">匯出 PDF</button>
         </div>
       </div>
     </div>
+  </div>
 
-    <!-- Day Panels -->
-    <section id="day-panel-1" class="day-panel"><div class="paper-texture rounded-3xl border-2 border-[#e2d3b8] shadow-xl overflow-hidden text-[#3b2f24]">
+  <!-- Overview Google-Maps-Style Panel -->
+  <section id="overview-panel" class="flex flex-col h-[calc(100dvh-68px)]">
+    <div class="bg-[var(--card,#fffaf0)]/95 border-b border-[var(--border,#dfd0b4)] px-3 py-2 shrink-0">
+      <div class="max-w-3xl mx-auto space-y-2">
+        <div class="flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <h1 class="text-sm font-bold text-[#3b2f24] truncate">🗺️ 東京 6 天 5 夜總覽地圖</h1>
+          <p id="lodStatus" class="text-xs text-[#7a6650]">目前視野：遠景（顯示大地標，拉近看詳細行程）</p>
+        </div>
+        <button id="toggleTipsBtn" type="button" class="shrink-0 px-2.5 py-1 rounded-full text-xs font-semibold border border-[#d97706] bg-[#fef3e2] text-[#9a5005] cursor-pointer">
+          ★ 導遊建議：開
+        </button>
+      </div>
+
+      <!-- Day Filter Pills -->
+      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+        <button data-filter="all" class="filter-btn shrink-0 px-3 py-1 rounded-full text-xs font-bold bg-[#3b2f24] text-white cursor-pointer">全部 6 天</button>
+        <button data-filter="1" class="filter-btn shrink-0 px-2.5 py-1 rounded-full text-xs font-bold bg-[#fdece8] text-[#b83b2b] border border-[#f5c2b8] cursor-pointer">D1 成田/新宿</button>
+        <button data-filter="2" class="filter-btn shrink-0 px-2.5 py-1 rounded-full text-xs font-bold bg-[#e6f2fa] text-[#1b5e8a] border border-[#b6daf2] cursor-pointer">D2 迪士尼</button>
+        <button data-filter="3" class="filter-btn shrink-0 px-2.5 py-1 rounded-full text-xs font-bold bg-[#fef3e2] text-[#9a5005] border border-[#f5d5a7] cursor-pointer">D3 澀谷/鐵塔</button>
+        <button data-filter="4" class="filter-btn shrink-0 px-2.5 py-1 rounded-full text-xs font-bold bg-[#e6f4ea] text-[#2c6e49] border border-[#b4dfc0] cursor-pointer">D4 富士山/蟹</button>
+        <button data-filter="5" class="filter-btn shrink-0 px-2.5 py-1 rounded-full text-xs font-bold bg-[#fce7f3] text-[#9d174d] border border-[#f5bdd9] cursor-pointer">D5 築地/晴空塔</button>
+        <button data-filter="6" class="filter-btn shrink-0 px-2.5 py-1 rounded-full text-xs font-bold bg-[#e0e7ff] text-[#3730a3] border border-[#bfc9f8] cursor-pointer">D6 上野返台</button>
+      </div>
+    </div>
+    </div>
+    <main id="mapViewport" class="relative flex-1 w-full overflow-hidden">
+    <svg id="mapSvg" viewBox="0 0 1000 760" class="w-full h-full block">
+      <defs>
+        <linearGradient id="bayGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#c4e1ed" />
+          <stop offset="100%" stop-color="#a5cde0" />
+        </linearGradient>
+        <filter id="pinShadow" x="-20%" y="-20%" width="140%" height="140%">
+          <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#3b2f24" flood-opacity="0.22" />
+        </filter>
+      </defs>
+
+      <g id="mapWorld">
+        <!-- Base Regional Land -->
+        <rect x="-300" y="-200" width="1600" height="1200" fill="#efe4ce" />
+
+        <!-- Tokyo Bay & Sagami Bay Hint -->
+        <path d="M 380 760 C 430 640, 500 570, 620 550 C 720 535, 790 565, 860 545 C 920 525, 960 490, 1060 470 L 1060 850 L 360 850 Z" fill="url(#bayGrad)" stroke="#95bdd1" stroke-width="2" />
+        <text x="680" y="655" text-anchor="middle" font-size="18" fill="#43738a" font-weight="700">東京灣</text>
+
+        <!-- Rivers -->
+        <!-- Sumida River -->
+        <path d="M 700 -40 C 685 110, 660 230, 635 340 C 612 440, 585 520, 558 585" fill="none" stroke="#b5d8e8" stroke-width="14" stroke-linecap="round" />
+        <text x="645" y="420" font-size="13" fill="#48788f" transform="rotate(-76 645 420)" class="lod-mid">隅田川</text>
+        <!-- Arakawa River -->
+        <path d="M 780 -40 C 792 140, 804 320, 790 548" fill="none" stroke="#b5d8e8" stroke-width="12" stroke-linecap="round" />
+        <!-- Kanda River -->
+        <path d="M 280 260 C 390 288, 495 312, 632 342" fill="none" stroke="#c3e0ed" stroke-width="6" stroke-linecap="round" class="lod-mid" />
+
+        <!-- Urban Grid (Mid/Near Zoom) -->
+        <g stroke="#e2d3b8" stroke-width="1" class="lod-mid">
+          <line x1="150" y1="120" x2="850" y2="120" />
+          <line x1="150" y1="240" x2="850" y2="240" />
+          <line x1="150" y1="360" x2="850" y2="360" />
+          <line x1="150" y1="480" x2="850" y2="480" />
+          <line x1="250" y1="40" x2="250" y2="620" />
+          <line x1="400" y1="40" x2="400" y2="620" />
+          <line x1="550" y1="40" x2="550" y2="620" />
+          <line x1="700" y1="40" x2="700" y2="620" />
+        </g>
+
+        <!-- Parks & Imperial Palace -->
+        <path d="M 465 345 C 488 324, 526 324, 540 348 C 552 372, 536 404, 504 408 C 470 412, 450 378, 465 345 Z" fill="#c7deb0" stroke="#8fb3d4" stroke-width="4" />
+        <text x="502" y="372" text-anchor="middle" font-size="14" fill="#4d6b38" font-weight="700">皇居</text>
+
+        <ellipse cx="592" cy="216" rx="42" ry="28" fill="#c3dca8" stroke="#96b877" stroke-width="1.5" />
+        <ellipse cx="576" cy="224" rx="14" ry="9" fill="#9fcde0" class="lod-mid" />
+
+        <ellipse cx="324" cy="368" rx="34" ry="26" fill="#cfe2b9" stroke="#a6c48a" stroke-width="1.2" class="lod-mid" />
+        <text x="324" y="372" text-anchor="middle" font-size="12" fill="#4d6b38" class="lod-mid">明治神宮</text>
+        <ellipse cx="372" cy="322" rx="24" ry="15" fill="#cfe2b9" class="lod-mid" />
+        <text x="372" y="326" text-anchor="middle" font-size="12" fill="#5a7545" class="lod-mid">新宿御苑</text>
+
+        <!-- JR Yamanote Loop -->
+        <path d="M 326 305 C 318 198, 402 122, 505 120 C 598 118, 634 176, 622 276 C 610 385, 578 468, 495 510 C 402 552, 332 496, 326 410 Z" fill="none" stroke="#7da35d" stroke-width="3.5" stroke-dasharray="8 5" opacity="0.65" />
+        <text x="488" y="110" text-anchor="middle" font-size="13" fill="#5c7d41" font-weight="700" class="lod-mid">JR 山手線環狀線</text>
+
+        <!-- ==================== FAMOUS TOKYO LANDMARKS (DISTINCT MUTED SLATE STYLE) ==================== -->
+        <g class="landmarks-layer" pointer-events="none">
+          <!-- Far-zoom major reference landmarks -->
+          <g transform="translate(534, 382)">
+            <polygon points="0,-6 6,0 0,6 -6,0" fill="#64748b" stroke="#fff" stroke-width="1.2" />
+            <rect x="9" y="-10" width="54" height="20" rx="6" fill="#f1f5f9" fill-opacity="0.92" stroke="#94a3b8" stroke-width="1" />
+            <text x="36" y="4" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">東京車站</text>
+          </g>
+
+          <g transform="translate(650, 565)">
+            <polygon points="0,-6 6,0 0,6 -6,0" fill="#64748b" stroke="#fff" stroke-width="1.2" />
+            <rect x="-44" y="10" width="88" height="20" rx="6" fill="#f1f5f9" fill-opacity="0.92" stroke="#94a3b8" stroke-width="1" />
+            <text x="0" y="24" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">台場・彩虹大橋</text>
+          </g>
+
+          <g transform="translate(520, 685)">
+            <polygon points="0,-6 6,0 0,6 -6,0" fill="#64748b" stroke="#fff" stroke-width="1.2" />
+            <rect x="-46" y="10" width="92" height="20" rx="6" fill="#f1f5f9" fill-opacity="0.92" stroke="#94a3b8" stroke-width="1" />
+            <text x="0" y="24" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">羽田機場(參考)</text>
+          </g>
+
+          <g transform="translate(412, 136)">
+            <polygon points="0,-6 6,0 0,6 -6,0" fill="#64748b" stroke="#fff" stroke-width="1.2" />
+            <rect x="-26" y="-28" width="52" height="20" rx="6" fill="#f1f5f9" fill-opacity="0.92" stroke="#94a3b8" stroke-width="1" />
+            <text x="0" y="-14" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">池袋</text>
+          </g>
+
+          <!-- Mid-zoom additional reference landmarks -->
+          <g class="lod-mid" transform="translate(592, 296)">
+            <polygon points="0,-5 5,0 0,5 -5,0" fill="#64748b" stroke="#fff" stroke-width="1" />
+            <rect x="8" y="-10" width="48" height="19" rx="5" fill="#f1f5f9" fill-opacity="0.9" stroke="#94a3b8" stroke-width="1" />
+            <text x="32" y="3" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">秋葉原</text>
+          </g>
+
+          <g class="lod-mid" transform="translate(514, 244)">
+            <polygon points="0,-5 5,0 0,5 -5,0" fill="#64748b" stroke="#fff" stroke-width="1" />
+            <rect x="-30" y="-26" width="60" height="19" rx="5" fill="#f1f5f9" fill-opacity="0.9" stroke="#94a3b8" stroke-width="1" />
+            <text x="0" y="-13" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">東京巨蛋</text>
+          </g>
+
+          <g class="lod-mid" transform="translate(476, 540)">
+            <polygon points="0,-5 5,0 0,5 -5,0" fill="#64748b" stroke="#fff" stroke-width="1" />
+            <rect x="-24" y="8" width="48" height="19" rx="5" fill="#f1f5f9" fill-opacity="0.9" stroke="#94a3b8" stroke-width="1" />
+            <text x="0" y="21" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">品川</text>
+          </g>
+
+          <g class="lod-mid" transform="translate(686, 488)">
+            <polygon points="0,-5 5,0 0,5 -5,0" fill="#64748b" stroke="#fff" stroke-width="1" />
+            <rect x="-24" y="-25" width="48" height="19" rx="5" fill="#f1f5f9" fill-opacity="0.9" stroke="#94a3b8" stroke-width="1" />
+            <text x="0" y="-12" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">豐洲</text>
+          </g>
+        </g>
+
+        <!-- ==================== ROUTES BY DAY ==================== -->
+        <!-- D1: Narita <-> Ueno <-> Shinjuku -->
+        <g class="day-route" data-day="1">
+          <path d="M 905 190 Q 750 175, 608 218" fill="none" stroke="#c84b31" stroke-width="3.5" stroke-dasharray="7 5" class="route-line" />
+          <path d="M 578 224 Q 448 218, 336 290" fill="none" stroke="#c84b31" stroke-width="3" stroke-dasharray="7 5" class="route-line" />
+        </g>
+
+        <!-- D2: Ueno <-> Hatchobori <-> DisneySea -->
+        <g class="day-route" data-day="2">
+          <path d="M 592 232 L 586 385 Q 690 420, 818 518" fill="none" stroke="#1d6fa5" stroke-width="3.5" stroke-dasharray="7 5" class="route-line" />
+        </g>
+
+        <!-- D3: Ueno -> Shibuya -> Harajuku -> Omotesando -> Roppongi -> Tokyo Tower -> Ueno -->
+        <g class="day-route" data-day="3">
+          <path d="M 580 230 Q 450 320, 344 452 L 368 402 L 402 414 L 448 456 L 502 478 Q 570 370, 594 234" fill="none" stroke="#d97706" stroke-width="3" stroke-dasharray="6 4" class="route-line" />
+        </g>
+
+        <!-- D4: Ueno -> Shinjuku -> Mt Fuji -->
+        <g class="day-route" data-day="4">
+          <path d="M 320 296 Q 210 340, 112 410" fill="none" stroke="#2c6e49" stroke-width="3.5" stroke-dasharray="8 5" class="route-line" />
+        </g>
+
+        <!-- D5: Ueno -> Tsukiji -> Asakusa -> Skytree -> Koami -> Ginza -> Ueno -->
+        <g class="day-route" data-day="5">
+          <path d="M 588 232 Q 555 340, 566 456 Q 612 310, 666 198 L 736 220 Q 655 320, 588 370 L 542 426" fill="none" stroke="#be185d" stroke-width="3" stroke-dasharray="6 4" class="route-line" />
+        </g>
+
+        <!-- D6: Ueno -> Narita -->
+        <g class="day-route" data-day="6">
+          <path d="M 608 214 Q 760 198, 905 196" fill="none" stroke="#4f46e5" stroke-width="3" stroke-dasharray="4 4" class="route-line" />
+        </g>
+
+        <!-- ==================== LOD 1: FAR ZOOM MAJOR LANDMARKS ==================== -->
+        <g class="pin-group" data-id="fuji" data-day="4" transform="translate(95, 425)">
+          <circle r="24" fill="#2c6e49" stroke="#fffaf0" stroke-width="3" filter="url(#pinShadow)" />
+          <text y="6" text-anchor="middle" font-size="18">🗻</text>
+          <rect x="-56" y="28" width="112" height="24" rx="12" fill="#fffaf0" stroke="#2c6e49" stroke-width="1.5" />
+          <text y="44" text-anchor="middle" font-size="13" font-weight="700" fill="#2c6e49">富士山・河口湖</text>
+          <text y="64" text-anchor="middle" font-size="11" fill="#5c4730" class="lod-near">D4 專車 2–2.5h｜0°C 保暖</text>
+        </g>
+
+        <g class="pin-group" data-id="narita" data-day="1,6" transform="translate(912, 192)">
+          <circle r="24" fill="#4f46e5" stroke="#fffaf0" stroke-width="3" filter="url(#pinShadow)" />
+          <text y="6" text-anchor="middle" font-size="18">✈️</text>
+          <rect x="-54" y="28" width="108" height="24" rx="12" fill="#fffaf0" stroke="#4f46e5" stroke-width="1.5" />
+          <text y="44" text-anchor="middle" font-size="13" font-weight="700" fill="#3730a3">成田國際機場</text>
+          <text y="64" text-anchor="middle" font-size="11" fill="#5c4730" class="lod-near">D1/D6 Skyliner 45分</text>
+        </g>
+
+        <g class="pin-group" data-id="disney" data-day="2" transform="translate(825, 525)">
+          <circle r="24" fill="#1d6fa5" stroke="#fffaf0" stroke-width="3" filter="url(#pinShadow)" />
+          <text y="6" text-anchor="middle" font-size="18">🏰</text>
+          <rect x="-58" y="28" width="116" height="24" rx="12" fill="#fffaf0" stroke="#1d6fa5" stroke-width="1.5" />
+          <text y="44" text-anchor="middle" font-size="13" font-weight="700" fill="#1b5e8a">東京迪士尼海洋</text>
+          <text y="64" text-anchor="middle" font-size="11" fill="#5c4730" class="lod-near">D2 09:00–20:45｜八丁堀轉乘</text>
+        </g>
+
+        <g class="pin-group" data-id="ueno" data-day="1,2,3,4,5,6" transform="translate(592, 218)">
+          <circle r="22" fill="#c84b31" stroke="#fffaf0" stroke-width="3" filter="url(#pinShadow)" />
+          <text y="6" text-anchor="middle" font-size="16">🏨</text>
+          <rect x="-52" y="-44" width="104" height="24" rx="12" fill="#fffaf0" stroke="#c84b31" stroke-width="1.5" />
+          <text y="-28" text-anchor="middle" font-size="13" font-weight="700" fill="#b83b2b">上野住宿基地</text>
+          <text y="36" text-anchor="middle" font-size="11" fill="#5c4730" class="lod-near">D1市集・D2鴨to蔥・D6採買</text>
+        </g>
+
+        <!-- ==================== LOD 2: MID ZOOM DISTRICT & STOP PINS ==================== -->
+        <g class="lod-mid pin-group" data-id="shinjuku" data-day="1,4" transform="translate(332, 294)">
+          <circle r="15" fill="#c84b31" stroke="#fffaf0" stroke-width="2.5" filter="url(#pinShadow)" />
+          <text y="4" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">D1</text>
+          <text x="-8" y="-20" text-anchor="middle" font-size="12" font-weight="700" fill="#9a3412">新宿 UNIQLO・牛舌</text>
+          <text x="-8" y="28" text-anchor="middle" font-size="11" fill="#5c4730" class="lod-near">牛たん荒 17:00開門(午休14–17)</text>
+        </g>
+
+        <g class="lod-mid pin-group" data-id="shibuya" data-day="3" transform="translate(342, 456)">
+          <circle r="14" fill="#d97706" stroke="#fffaf0" stroke-width="2.5" filter="url(#pinShadow)" />
+          <text y="4" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">D3</text>
+          <text x="-38" y="24" text-anchor="middle" font-size="12" font-weight="700" fill="#9a5005">澀谷 mont-bell</text>
+          <text x="-38" y="38" text-anchor="middle" font-size="11" fill="#5c4730" class="lod-near">10:30–13:00 逛街午餐</text>
+        </g>
+
+        <g class="lod-mid pin-group" data-id="harajuku" data-day="3" transform="translate(366, 398)">
+          <circle r="12" fill="#d97706" stroke="#fffaf0" stroke-width="2" />
+          <text x="-36" y="-12" text-anchor="middle" font-size="12" font-weight="700" fill="#9a5005">原宿 LBWK</text>
+          <text x="-36" y="18" text-anchor="middle" font-size="11" fill="#5c4730" class="lod-near">貓街步行15分</text>
+        </g>
+
+        <g class="lod-mid pin-group" data-id="omotesando" data-day="3" transform="translate(402, 414)">
+          <circle r="13" fill="#d97706" stroke="#fffaf0" stroke-width="2" />
+          <text x="38" y="-14" text-anchor="middle" font-size="12" font-weight="700" fill="#9a5005">表參道點燈</text>
+          <text x="38" y="20" text-anchor="middle" font-size="11" fill="#5c4730" class="lod-near">16:30日落香檳金大道</text>
+        </g>
+
+        <g class="lod-mid pin-group" data-id="roppongi" data-day="3" transform="translate(448, 456)">
+          <circle r="14" fill="#d97706" stroke="#fffaf0" stroke-width="2.5" filter="url(#pinShadow)" />
+          <text y="4" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">D3</text>
+          <text x="-12" y="28" text-anchor="middle" font-size="12" font-weight="700" fill="#9a5005">六本木・鰻魚飯</text>
+          <text x="-12" y="42" text-anchor="middle" font-size="11" fill="#5c4730" class="lod-near">櫸樹坂22:00熄燈｜計程車6分</text>
+        </g>
+
+        <g class="lod-mid pin-group" data-id="tokyotower" data-day="3" transform="translate(502, 478)">
+          <circle r="14" fill="#d97706" stroke="#fffaf0" stroke-width="2.5" filter="url(#pinShadow)" />
+          <text y="4" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">🗼</text>
+          <text x="12" y="28" text-anchor="middle" font-size="12" font-weight="700" fill="#b83b2b">東京鐵塔・麻布台</text>
+          <text x="12" y="42" text-anchor="middle" font-size="11" fill="#5c4730" class="lod-near">市集至21:00｜神谷町直達回上野</text>
+        </g>
+
+        <g class="lod-mid pin-group" data-id="asakusa" data-day="5" transform="translate(666, 196)">
+          <circle r="14" fill="#be185d" stroke="#fffaf0" stroke-width="2.5" filter="url(#pinShadow)" />
+          <text y="4" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">D5</text>
+          <text y="-18" text-anchor="middle" font-size="12" font-weight="700" fill="#9d174d">淺草寺・雷門</text>
+          <text y="28" text-anchor="middle" font-size="11" fill="#5c4730" class="lod-near">09:50–11:00 仲見世通</text>
+        </g>
+
+        <g class="lod-mid pin-group" data-id="skytree" data-day="5" transform="translate(742, 218)">
+          <circle r="14" fill="#be185d" stroke="#fffaf0" stroke-width="2.5" filter="url(#pinShadow)" />
+          <text y="4" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">D5</text>
+          <text x="14" y="-18" text-anchor="middle" font-size="12" font-weight="700" fill="#9d174d">晴空塔敘敘苑</text>
+          <text x="14" y="28" text-anchor="middle" font-size="11" fill="#5c4730" class="lod-near">12:30 30F高空燒肉(已預約)</text>
+        </g>
+
+        <g class="lod-mid pin-group" data-id="koami" data-day="5" transform="translate(588, 370)">
+          <circle r="13" fill="#be185d" stroke="#fffaf0" stroke-width="2" />
+          <text x="42" y="-12" text-anchor="middle" font-size="12" font-weight="700" fill="#9d174d">小網神社 💰</text>
+          <text x="42" y="20" text-anchor="middle" font-size="11" fill="#5c4730" class="lod-near">洗錢求財 17:00前抵達</text>
+        </g>
+
+        <g class="lod-mid pin-group" data-id="ginza" data-day="4,5" transform="translate(542, 426)">
+          <circle r="14" fill="#be185d" stroke="#fffaf0" stroke-width="2.5" />
+          <text y="4" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">D5</text>
+          <text x="-38" y="4" text-anchor="middle" font-size="12" font-weight="700" fill="#9d174d">銀座商圈</text>
+          <text x="-38" y="20" text-anchor="middle" font-size="11" fill="#5c4730" class="lod-near">15:35–19:00 聖誕櫥窗</text>
+        </g>
+
+        <g class="lod-mid pin-group" data-id="tsukiji" data-day="5" transform="translate(566, 462)">
+          <circle r="14" fill="#be185d" stroke="#fffaf0" stroke-width="2.5" />
+          <text y="4" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">D5</text>
+          <text x="36" y="18" text-anchor="middle" font-size="12" font-weight="700" fill="#9d174d">築地場外市場</text>
+          <text x="36" y="34" text-anchor="middle" font-size="11" fill="#5c4730" class="lod-near">08:00 早餐淺嚐留胃</text>
+        </g>
+
+        <!-- ==================== LOD 3: NEAR ZOOM GUIDE RECOMMENDATIONS (★) ==================== -->
+        <g class="lod-near tip-pin pin-group" data-id="tip_ueno" data-day="2,4,6" transform="translate(612, 260)">
+          <rect x="-46" y="-12" width="92" height="24" rx="12" fill="#fef3e2" stroke="#d97706" stroke-width="1.5" filter="url(#pinShadow)" />
+          <text y="4" text-anchor="middle" font-size="11" font-weight="700" fill="#9a5005">★ 鴨to蔥・松葉蟹</text>
+        </g>
+
+        <g class="lod-near tip-pin pin-group" data-id="tip_sumida" data-day="5" transform="translate(702, 238)">
+          <rect x="-42" y="-11" width="84" height="22" rx="11" fill="#fef3e2" stroke="#d97706" stroke-width="1.3" />
+          <text y="4" text-anchor="middle" font-size="11" font-weight="700" fill="#9a5005">★ 隅田川步道橋</text>
+        </g>
+
+        <g class="lod-near tip-pin pin-group" data-id="tip_oden" data-day="5" transform="translate(632, 162)">
+          <rect x="-42" y="-11" width="84" height="22" rx="11" fill="#fef3e2" stroke="#d97706" stroke-width="1.3" />
+          <text y="4" text-anchor="middle" font-size="11" font-weight="700" fill="#9a5005">★ 淺草大多福</text>
+        </g>
+      </g>
+    </svg>
+
+    <!-- Google-Maps-Style Zoom Controls (Bottom Right) -->
+    <div class="absolute right-3 bottom-4 z-10 flex flex-col gap-2">
+      <div class="bg-[var(--card,#fffaf0)] border border-[var(--border,#dfd0b4)] rounded-2xl shadow-lg overflow-hidden flex flex-col">
+        <button id="zoomInBtn" type="button" class="w-10 h-10 text-lg font-bold hover:bg-black/5 cursor-pointer border-b border-[var(--border,#dfd0b4)]">+</button>
+        <button id="zoomOutBtn" type="button" class="w-10 h-10 text-lg font-bold hover:bg-black/5 cursor-pointer">−</button>
+      </div>
+      <button id="resetViewBtn" type="button" title="回到全區總覽" class="w-10 h-10 bg-[var(--card,#fffaf0)] border border-[var(--border,#dfd0b4)] rounded-2xl shadow-lg text-sm font-bold hover:bg-black/5 cursor-pointer">
+        ⌖
+      </button>
+    </div>
+
+    <!-- Compact Legend Pill (Bottom Left) -->
+    <div class="absolute left-3 bottom-4 z-10 pointer-events-none bg-[var(--card,#fffaf0)]/92 backdrop-blur-sm border border-[var(--border,#dfd0b4)] rounded-full px-3 py-1.5 shadow-sm flex items-center gap-3 text-xs text-[#3b2f24]">
+      <span class="flex items-center gap-1"><span class="inline-block w-2.5 h-2.5 rounded-full bg-[#c84b31]"></span>行程站點</span>
+      <span class="flex items-center gap-1"><span class="inline-block w-2.5 h-2.5 rotate-45 bg-[#64748b]"></span>知名地標</span>
+    </div>
+
+    <!-- Bottom Sheet Place Detail Card -->
+    <div id="detailSheet" class="hidden absolute left-3 right-16 bottom-4 z-10 max-w-md bg-[var(--card,#fffaf0)] border border-[var(--border,#dfd0b4)] rounded-2xl shadow-xl p-3.5 text-[#3b2f24]">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <span id="sheetBadge" class="inline-block text-xs font-bold px-2 py-0.5 rounded-full bg-[#fdece8] text-[#b83b2b]">Day 1</span>
+          <h2 id="sheetTitle" class="text-sm font-bold mt-1">地點名稱</h2>
+        </div>
+        <button id="closeSheetBtn" type="button" class="text-xs px-2 py-1 rounded-full bg-black/5 hover:bg-black/10 cursor-pointer">✕</button>
+      </div>
+      <p id="sheetBody" class="text-xs text-[#5c4730] mt-1.5 leading-relaxed"></p>
+      <p id="sheetTip" class="text-xs text-[#9a5005] bg-[#fef3e2] rounded-xl px-2.5 py-1.5 mt-2"></p>
+    </div>
+  </main>
+  </section>
+
+  <!-- Original D1..D6 Mobile Panels -->
+  <div class="pt-3">
+    <section id="day-panel-1" class="day-panel hidden max-w-[430px] mx-auto px-3 pb-6 space-y-3"><div class="paper-texture rounded-3xl border-2 border-[#e2d3b8] shadow-xl overflow-hidden text-[#3b2f24]">
       <!-- Header Banner -->
       <div class="bg-gradient-to-r from-[#b83b2b] via-[#c84b31] to-[#d96b43] text-[#fffaf0] px-5 py-4 relative overflow-hidden">
         <div class="absolute -right-4 -top-4 w-24 h-24 rounded-full bg-white/10"></div>
@@ -334,7 +679,7 @@
         <span>住宿基地：上野飯店</span>
         <span>預估交通／餐飲以日圓現場為主</span>
       </div>
-    </div></section><section id="day-panel-2" class="day-panel hidden"><div class="paper-texture rounded-3xl border-2 border-[#e2d3b8] shadow-xl overflow-hidden text-[#3b2f24]">
+    </div></section><section id="day-panel-2" class="day-panel hidden max-w-[430px] mx-auto px-3 pb-6 space-y-3"><div class="paper-texture rounded-3xl border-2 border-[#e2d3b8] shadow-xl overflow-hidden text-[#3b2f24]">
       <!-- Header -->
       <div class="bg-gradient-to-r from-[#1b5e8a] via-[#2678ab] to-[#3b93c4] text-[#fffaf0] px-5 py-4 relative overflow-hidden">
         <div class="absolute -right-4 -top-4 w-24 h-24 rounded-full bg-white/10"></div>
@@ -568,7 +913,7 @@
         <span>住宿基地：上野飯店</span>
         <span>門票＆App 已備妥</span>
       </div>
-    </div></section><section id="day-panel-3" class="day-panel hidden"><div class="paper-texture rounded-3xl border-2 border-[#e2d3b8] shadow-xl overflow-hidden text-[#3b2f24]">
+    </div></section><section id="day-panel-3" class="day-panel hidden max-w-[430px] mx-auto px-3 pb-6 space-y-3"><div class="paper-texture rounded-3xl border-2 border-[#e2d3b8] shadow-xl overflow-hidden text-[#3b2f24]">
       <!-- Header -->
       <div class="bg-gradient-to-r from-[#8c4a12] via-[#b45309] to-[#d97706] text-[#fffaf0] px-5 py-4 relative overflow-hidden">
         <div class="absolute -right-4 -top-4 w-24 h-24 rounded-full bg-white/10"></div>
@@ -840,7 +1185,7 @@
         <span>住宿基地：上野飯店</span>
         <span>雙計程車捷徑省下大量步行</span>
       </div>
-    </div></section><section id="day-panel-4" class="day-panel hidden"><div class="paper-texture rounded-3xl border-2 border-[#e2d3b8] shadow-xl overflow-hidden text-[#3b2f24]">
+    </div></section><section id="day-panel-4" class="day-panel hidden max-w-[430px] mx-auto px-3 pb-6 space-y-3"><div class="paper-texture rounded-3xl border-2 border-[#e2d3b8] shadow-xl overflow-hidden text-[#3b2f24]">
       <!-- Header -->
       <div class="bg-gradient-to-r from-[#245953] via-[#2c6e49] to-[#3a8b5c] text-[#fffaf0] px-5 py-4 relative overflow-hidden">
         <div class="absolute -right-4 -top-4 w-24 h-24 rounded-full bg-white/10"></div>
@@ -1051,7 +1396,7 @@
         <span>住宿基地：上野飯店</span>
         <span>松葉蟹旺季務必提前訂位</span>
       </div>
-    </div></section><section id="day-panel-5" class="day-panel hidden"><div class="paper-texture rounded-3xl border-2 border-[#e2d3b8] shadow-xl overflow-hidden text-[#3b2f24]">
+    </div></section><section id="day-panel-5" class="day-panel hidden max-w-[430px] mx-auto px-3 pb-6 space-y-3"><div class="paper-texture rounded-3xl border-2 border-[#e2d3b8] shadow-xl overflow-hidden text-[#3b2f24]">
       <!-- Header -->
       <div class="bg-gradient-to-r from-[#831843] via-[#9d174d] to-[#be185d] text-[#fffaf0] px-5 py-4 relative overflow-hidden">
         <div class="absolute -right-4 -top-4 w-24 h-24 rounded-full bg-white/10"></div>
@@ -1299,7 +1644,7 @@
         <span>住宿基地：上野飯店</span>
         <span>敘敘苑已預約完成</span>
       </div>
-    </div></section><section id="day-panel-6" class="day-panel hidden"><div class="paper-texture rounded-3xl border-2 border-[#e2d3b8] shadow-xl overflow-hidden text-[#3b2f24]">
+    </div></section><section id="day-panel-6" class="day-panel hidden max-w-[430px] mx-auto px-3 pb-6 space-y-3"><div class="paper-texture rounded-3xl border-2 border-[#e2d3b8] shadow-xl overflow-hidden text-[#3b2f24]">
       <!-- Header -->
       <div class="bg-gradient-to-r from-[#3730a3] via-[#4f46e5] to-[#6366f1] text-[#fffaf0] px-5 py-4 relative overflow-hidden">
         <div class="absolute -right-4 -top-4 w-24 h-24 rounded-full bg-white/10"></div>
@@ -1502,17 +1847,295 @@
   </div>
 
   <script>
-    const tabs = document.querySelectorAll('.day-tab');
-    const panels = document.querySelectorAll('.day-panel');
-    const resetBtn = document.getElementById('resetBtn');
-    const printBtn = document.getElementById('printBtn');
-    let currentDay = 1;
+    // Overview Map Logic
+    
+    const PLACES = {
+      ueno: {
+        badge: 'D1–D6 住宿基地',
+        title: '上野飯店・上野恩賜公園・阿美橫丁',
+        body: 'D1 13:50 放行李、19:30 上野聖誕市集（先逛不忍池至 22:00，再逛袴腰廣場至 23:00）；D6 早上在飯店 500m 內逛阿美橫丁、多慶屋、OS Drug、mont-bell 御徒町店。',
+        tip: '★ 導遊建議：D2 深夜回上野必吃 24H「鴨 to 蔥」（點餐機僅收現金）；D4 晚餐首選步行 5 分鐘的「ごっつお松葉蟹吃到飽」。'
+      },
+      narita: {
+        badge: 'Day 1 & Day 6',
+        title: '成田國際機場（往東約 60 km）',
+        body: 'D1 13:00 抵達搭京成電鐵 Skyliner 直達京成上野（約 41–45 分鐘）；D6 13:20 從京成上野搭 Skyliner 前往機場返台。',
+        tip: '★ 導遊建議：Skyliner 售票機無法發行距發車前 15 分鐘之車票，出關後若時間緊迫請直接走櫃台兌換。'
+      },
+      shinjuku: {
+        badge: 'Day 1｜12/10 (四)',
+        title: '新宿逛街：UNIQLO ＆ 牛たん荒 新宿西口店',
+        body: '14:25 從上野御徒町搭都營大江戶線至新宿西口（約 20 分鐘）。15:00–16:30 逛 UNIQLO，16:30–18:00 吃仙台厚切炭烤牛舌。',
+        tip: '★ 導遊建議：牛たん荒 14:00–17:00 有午休！建議 17:00 一開門就先吃再逛街，或預約 18:15。'
+      },
+      disney: {
+        badge: 'Day 2｜12/11 (五)',
+        title: '東京迪士尼海洋（舞濱）',
+        body: '07:10 出發，日比谷線至「八丁堀站」轉 JR 京葉線至舞濱（約 46–50 分鐘）。09:00 入園搶夢幻泉鄉、19:30 水上秀、20:30 聖誕煙火。',
+        tip: '★ 導遊建議：在八丁堀轉乘可避開東京車站超長轉乘通道；因鴨 to 蔥 24H 營業，可安心看完煙火再離園！'
+      },
+      shibuya: {
+        badge: 'Day 3｜12/12 (六)',
+        title: '澀谷逛街＆ mont-bell 旗艦店',
+        body: '10:00 搭銀座線直達澀谷（約 28–30 分鐘），10:30–13:00 逛 4 層樓 mont-bell 旗艦店與午餐。',
+        tip: '★ 導遊建議：若買太多怕整天提重物，可改留到 D6 去上野飯店旁的「mont-bell 御徒町店」一次買齊。'
+      },
+      harajuku: {
+        badge: 'Day 3｜12/12 (六)',
+        title: '貓街散步 → 原宿 LIBERTY WALK (LBWK)',
+        body: '13:00–14:45 從澀谷沿潮流貓街（Cat Street）往東北步行約 15–18 分鐘（1.3 km）逛潮牌店。',
+        tip: '★ 導遊建議：由澀谷→原宿→表參道單向推進完全不折返。'
+      },
+      omotesando: {
+        badge: 'Day 3｜12/12 (六)',
+        title: '表參道之丘 ＆ 香檳金櫸木聖誕點燈',
+        body: '14:50–16:30 逛表參道之丘，16:30 走出商場剛好迎接日落點燈（16:30–22:00）。',
+        tip: '★ 導遊建議：17:15 離開表參道時建議直接搭計程車 6 分鐘去六本木，比搭地鐵轉車省近 30 分鐘！'
+      },
+      roppongi: {
+        badge: 'Day 3｜12/12 (六)',
+        title: '六本木新城：櫸樹坂點燈＆鰻の成瀬',
+        body: '17:30–18:50 拍藍白燈海＋東京鐵塔同框＆逛德國聖誕市集（至 21:00）；19:00–20:10 步行 8 分鐘吃高 CP 值鰻魚飯。',
+        tip: '★ 導遊建議：2026 櫸樹坂提早至 22:00 熄燈！Armani 或蔦屋書店前是最佳機位。'
+      },
+      tokyotower: {
+        badge: 'Day 3｜12/12 (六)',
+        title: '麻布台之丘聖誕市集 ＆ 芝公園／東京鐵塔',
+        body: '20:15 搭計程車 5 分鐘直達麻布台之丘，再步行 10 分鐘至芝公園拍近距離東京鐵塔，21:35 從神谷町或赤羽橋一車直達回上野。',
+        tip: '★ 導遊建議：麻布台市集至 21:00，若體力累了可彈性略過直接回飯店。'
+      },
+      fuji: {
+        badge: 'Day 4｜12/13 (日)',
+        title: '富士山一日遊（河口湖／忍野八海／淺間公園）',
+        body: '07:00–07:30 前往新宿或東京站集合，搭乘專車巴士（單程約 2–2.5 小時，往西南 100–141 km），18:30 返回市區。',
+        tip: '★ 導遊建議：12 月富士山能見度最高但氣溫約 0°C 上下，務必洋蔥式穿搭＋防風外套＋暖暖包！'
+      },
+      tsukiji: {
+        badge: 'Day 5｜12/14 (一)',
+        title: '築地場外市場（早餐）',
+        body: '07:40 上野搭日比谷線直達築地（含步行約 20 分鐘），08:00–09:15 覓食。',
+        tip: '★ 導遊建議：週一人潮比週六少很多；因中午 12:30 要吃敘敘苑燒肉，建議主攻玉子燒、帆立貝淺嚐留胃！'
+      },
+      asakusa: {
+        badge: 'Day 5｜12/14 (一)',
+        title: '淺草寺、雷門、仲見世通',
+        body: '09:20 從東銀座搭都營淺草線直達淺草站（約 25–29 分鐘），09:50–11:00 參拜拍照。',
+        tip: '★ 導遊建議：11:00 可沿「隅田川步道橋（Sumida River Walk）」散步 20 分鐘直達晴空塔，河景超美！'
+      },
+      skytree: {
+        badge: 'Day 5｜12/14 (一)',
+        title: '午餐：敘敘苑 晴空塔 30F 店（已預約）',
+        body: '12:30–14:15 享用週一商業午餐，30 樓高空視野清晰（天氣好可遠眺富士山）。',
+        tip: '★ 導遊建議：吃完從押上站搭都營淺草線 10 分鐘直達人形町（小網神社），不用繞回上野。'
+      },
+      koami: {
+        badge: 'Day 5｜12/14 (一)',
+        title: '小網神社參拜＆洗錢求財',
+        body: '14:40–15:30 參拜東京最強強運厄除、洗錢財運神社（人形町站步行 5 分鐘）。',
+        tip: '★ 導遊建議：御守授與所至 17:00，務必提前抵達並準備紙鈔或硬幣洗錢。'
+      },
+      ginza: {
+        badge: 'Day 5｜12/14 (一)',
+        title: '銀座商圈逛街＆下午茶 ＋ 關東煮晚餐',
+        body: '15:35–19:00 逛旗艦店與聖誕櫥窗，19:30 晚餐可選方案 A 淺草大多福、方案 B 銀座 やす幸 或方案 C 日本橋 お多幸。',
+        tip: '★ 導遊建議：若不想折返淺草，方案 B「銀座 やす幸」就在銀座步行 5 分鐘內，吃完銀座線直達回上野！'
+      },
+      tip_ueno: {
+        badge: '★ 在地導遊私房推薦',
+        title: '上野周邊必吃美食＆採買清單',
+        body: '1. 鴨 to 蔥（24H 營業，僅收現金）\n2. ごっつお 上野廣小路店（D4 120 分鐘松葉蟹吃到飽）\n3. 螃蟹道樂上野店（D4 會席套餐）',
+        tip: '★ D6 退房寄放行李後，步行 5 分鐘內就能逛完阿美橫丁、多慶屋、OS Drug 與 mont-bell 御徒町店。'
+      },
+      tip_sumida: {
+        badge: '★ 隱藏散步路線',
+        title: '隅田川步道橋（Sumida River Walk）',
+        body: '連接淺草寺與東京晴空塔的水岸步行橋（07:00–22:00 開放），平坦好走約 20 分鐘。',
+        tip: '★ 沿途經過東京水岸街道（Tokyo Mizumachi），可無遮蔽拍攝隅田川與晴空塔全景。'
+      },
+      tip_oden: {
+        badge: '★ D5 關東煮老店推薦',
+        title: '淺草 大多福（百年關東煮）',
+        body: '17:00–23:00（週一營業，務必訂位），昆布柴魚高湯暖胃解膩。',
+        tip: '★ 先搭銀座線回上野飯店放銀座戰利品，再搭計程車 8 分鐘過去吃最輕鬆！'
+      }
+    };
 
-    function switchDay(day) {
-      currentDay = Number(day);
-      panels.forEach((p, i) => p.classList.toggle('hidden', i + 1 !== currentDay));
+    const viewport = document.getElementById('mapViewport');
+    const mapWorld = document.getElementById('mapWorld');
+    const lodStatus = document.getElementById('lodStatus');
+    const detailSheet = document.getElementById('detailSheet');
+    const sheetBadge = document.getElementById('sheetBadge');
+    const sheetTitle = document.getElementById('sheetTitle');
+    const sheetBody = document.getElementById('sheetBody');
+    const sheetTip = document.getElementById('sheetTip');
+    const toggleTipsBtn = document.getElementById('toggleTipsBtn');
+
+    let scale = 1.05;
+    let tx = 0;
+    let ty = 0;
+    let showTips = true;
+
+    function initView() {
+      const rect = viewport.getBoundingClientRect();
+      scale = Math.min(rect.width / 1000, rect.height / 760) * 1.05;
+      scale = Math.max(0.45, Math.min(scale, 1.1));
+      tx = (rect.width - 1000 * scale) / 2;
+      ty = (rect.height - 760 * scale) / 2;
+      applyTransform();
+    }
+
+    function applyTransform() {
+      mapWorld.setAttribute('transform', `translate(${tx.toFixed(1)}, ${ty.toFixed(1)}) scale(${scale.toFixed(3)})`);
+      viewport.classList.remove('zoom-mid', 'zoom-near');
+      if (scale >= 2.15) {
+        viewport.classList.add('zoom-near');
+        lodStatus.textContent = `目前視野：近景 (${scale.toFixed(1)}x)｜顯示所有細節與導遊建議`;
+      } else if (scale >= 1.15) {
+        viewport.classList.add('zoom-mid');
+        lodStatus.textContent = `目前視野：中景 (${scale.toFixed(1)}x)｜顯示區域站點與路線（再拉近看時間）`;
+      } else {
+        lodStatus.textContent = `目前視野：遠景 (${scale.toFixed(1)}x)｜顯示大地標（雙指或滾輪拉近看細節）`;
+      }
+    }
+
+    function zoomAt(factor, cx, cy) {
+      const rect = viewport.getBoundingClientRect();
+      const px = cx ?? rect.width / 2;
+      const py = cy ?? rect.height / 2;
+      const newScale = Math.max(0.42, Math.min(4.2, scale * factor));
+      const actualFactor = newScale / scale;
+      tx = px - (px - tx) * actualFactor;
+      ty = py - (py - ty) * actualFactor;
+      scale = newScale;
+      applyTransform();
+    }
+
+    // Mouse / Touch Pan & Pinch Zoom
+    let pointers = new Map();
+    let lastDist = null;
+    let moved = false;
+
+    viewport.addEventListener('pointerdown', e => {
+      if (e.target.closest('button') || e.target.closest('#detailSheet')) return;
+      pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      moved = false;
+      if (pointers.size === 2) {
+        const pts = [...pointers.values()];
+        lastDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+      }
+    });
+
+    viewport.addEventListener('pointermove', e => {
+      if (!pointers.has(e.pointerId)) return;
+      const prev = pointers.get(e.pointerId);
+      const dx = e.clientX - prev.x;
+      const dy = e.clientY - prev.y;
+      if (Math.hypot(dx, dy) > 3) moved = true;
+      pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+      if (pointers.size === 1) {
+        tx += dx;
+        ty += dy;
+        applyTransform();
+      } else if (pointers.size === 2) {
+        const pts = [...pointers.values()];
+        const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+        if (lastDist) {
+          const rect = viewport.getBoundingClientRect();
+          const midX = (pts[0].x + pts[1].x) / 2 - rect.left;
+          const midY = (pts[0].y + pts[1].y) / 2 - rect.top;
+          zoomAt(dist / lastDist, midX, midY);
+        }
+        lastDist = dist;
+      }
+    });
+
+    function clearPointer(e) {
+      pointers.delete(e.pointerId);
+      if (pointers.size < 2) lastDist = null;
+    }
+    viewport.addEventListener('pointerup', clearPointer);
+    viewport.addEventListener('pointercancel', clearPointer);
+
+    viewport.addEventListener('wheel', e => {
+      e.preventDefault();
+      const rect = viewport.getBoundingClientRect();
+      const factor = e.deltaY < 0 ? 1.15 : 0.87;
+      zoomAt(factor, e.clientX - rect.left, e.clientY - rect.top);
+    }, { passive: false });
+
+    // Buttons
+    document.getElementById('zoomInBtn').addEventListener('click', () => zoomAt(1.35));
+    document.getElementById('zoomOutBtn').addEventListener('click', () => zoomAt(0.74));
+    document.getElementById('resetViewBtn').addEventListener('click', initView);
+
+    // Pin Click -> Bottom Sheet
+    document.querySelectorAll('.pin-group').forEach(pin => {
+      pin.addEventListener('click', e => {
+        if (moved) return;
+        e.stopPropagation();
+        const data = PLACES[pin.dataset.id];
+        if (!data) return;
+        sheetBadge.textContent = data.badge;
+        sheetTitle.textContent = data.title;
+        sheetBody.textContent = data.body;
+        sheetTip.textContent = data.tip;
+        detailSheet.classList.remove('hidden');
+      });
+    });
+
+    document.getElementById('closeSheetBtn').addEventListener('click', () => {
+      detailSheet.classList.add('hidden');
+    });
+
+    // Day Filter
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const f = btn.dataset.filter;
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('ring-2', 'ring-[#3b2f24]'));
+        btn.classList.add('ring-2', 'ring-[#3b2f24]');
+
+        document.querySelectorAll('.day-route').forEach(r => {
+          r.style.opacity = (f === 'all' || r.dataset.day === f) ? '1' : '0.12';
+        });
+        document.querySelectorAll('.pin-group').forEach(p => {
+          const days = (p.dataset.day || '').split(',');
+          p.style.opacity = (f === 'all' || days.includes(f)) ? '1' : '0.2';
+        });
+      });
+    });
+
+    // Toggle Guide Recommendations
+    toggleTipsBtn.addEventListener('click', () => {
+      showTips = !showTips;
+      toggleTipsBtn.textContent = showTips ? '★ 導遊建議：開' : '★ 導遊建議：關';
+      document.querySelectorAll('.tip-pin').forEach(el => {
+        el.style.display = showTips ? '' : 'none';
+      });
+    });
+
+    window.addEventListener('resize', initView);
+    initView();
+  
+
+    // Tab Switcher Logic
+    const tabs = document.querySelectorAll('.day-tab');
+    const overviewPanel = document.getElementById('overview-panel');
+    const dayPanels = document.querySelectorAll('.day-panel');
+    const dayControls = document.getElementById('dayControls');
+    const resetDayBtn = document.getElementById('resetDayBtn');
+    const printBtn = document.getElementById('printBtn');
+    let currentTab = 0;
+
+    function switchTab(tabIdx) {
+      currentTab = Number(tabIdx);
+      const isOverview = currentTab === 0;
+      overviewPanel.classList.toggle('hidden', !isOverview);
+      dayControls.classList.toggle('hidden', isOverview);
+      dayPanels.forEach((p, i) => p.classList.toggle('hidden', isOverview || i + 1 !== currentTab));
+
       tabs.forEach(t => {
-        const active = Number(t.dataset.day) === currentDay;
+        const active = Number(t.dataset.tab) === currentTab;
         t.classList.toggle('bg-[#c84b31]', active);
         t.classList.toggle('text-white', active);
         t.classList.toggle('border-[#c84b31]', active);
@@ -1521,29 +2144,31 @@
         t.classList.toggle('text-[var(--foreground,#3b2f24)]', !active);
         t.classList.toggle('border-[var(--border,#dfd0b4)]', !active);
       });
-      resetAll();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      if (isOverview) {
+        setTimeout(initView, 30);
+      } else {
+        resetDayRoutes();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
     }
 
-    function resetAll() {
-      const panel = document.getElementById('day-panel-' + currentDay);
+    function resetDayRoutes() {
+      const panel = document.getElementById('day-panel-' + currentTab);
       if (!panel) return;
       panel.querySelectorAll('.stop-card').forEach(c => c.classList.remove('active'));
       panel.querySelectorAll('[id*="path-"]').forEach(p => { p.style.opacity = '1'; });
     }
 
-    function highlightStep(panel, dayIdx, step) {
+    function highlightDayStep(panel, dayIdx, step) {
       panel.querySelectorAll('.stop-card').forEach(c => {
         c.classList.toggle('active', c.dataset.step === String(step));
       });
-      const paths = panel.querySelectorAll('[id*="path-"]');
-      paths.forEach(p => { p.style.opacity = '0.22'; });
-
+      panel.querySelectorAll('[id*="path-"]').forEach(p => { p.style.opacity = '0.22'; });
       const show = (suffix) => {
         const el = panel.querySelector('#d' + dayIdx + '-' + suffix);
         if (el) el.style.opacity = '1';
       };
-
       if (dayIdx === 1) {
         if (step === '1') show('path-1');
         else if (step === '2' || step === '3' || step === '4') show('path-2');
@@ -1575,14 +2200,14 @@
       }
     }
 
-    tabs.forEach(t => t.addEventListener('click', () => switchDay(t.dataset.day)));
-    panels.forEach((panel, idx) => {
+    tabs.forEach(t => t.addEventListener('click', () => switchTab(t.dataset.tab)));
+    dayPanels.forEach((panel, idx) => {
       const dayIdx = idx + 1;
       panel.querySelectorAll('.stop-card, .map-pin').forEach(el => {
-        el.addEventListener('click', () => highlightStep(panel, dayIdx, el.dataset.step));
+        el.addEventListener('click', () => highlightDayStep(panel, dayIdx, el.dataset.step));
       });
     });
-    resetBtn.addEventListener('click', resetAll);
+    resetDayBtn.addEventListener('click', resetDayRoutes);
     printBtn.addEventListener('click', () => window.print());
   </script>
 </body>
